@@ -480,6 +480,7 @@ console.log('Apartats i temps');
     window.Composa.minuts([{ itemId: 'no-existeix' }], banc) === M[2]);
   comprova('més complexitat, més minuts', M[1] < M[2] && M[2] < M[3]);
   /* Una prova de mínims de 10 preguntes ha de cabre en una hora de classe. */
+  const minims10 = window.Composa.composa(
     { ...base, perfil: 'minims', sabers: cursos[1].sabers.map(s => s.id), nombre: 10, llavor: 'T' },
     banc, sp);
   comprova('10 preguntes de mínims caben en 55 minuts',
