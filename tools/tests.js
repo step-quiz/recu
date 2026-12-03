@@ -466,15 +466,20 @@ console.log('Apartats i temps');
     window.Composa.agrupa(q(f575.slice(0, 2)), banc, true).etiquetes.join() === '1a,1b', f575.join());
   comprova('una llista buida no peta', window.Composa.agrupa([], banc, true).grups.length === 0);
 
-  const M = window.Composa.MINUTS_NIVELL;
-  const tres = ['p-div-mcd-0', 'p-div-mcd-1', 'p-div-mcd-2'];
-  comprova('el temps suma els minuts de cada nivell',
-    window.Composa.minuts(q(tres), banc) === tres.reduce((a, id) => a + M[banc[id].nivell], 0));
-  comprova('una pregunta pròpia compta com a nivell 2',
+  const M = window.Composa.MINUTS_COMPLEXITAT;
+  const banc_ = window.BANC.items;
+  const dif = d => banc_.find(i => !i.gen && i.dif === d).id;
+  comprova('3, 4 i 5 minuts segons la complexitat (dif) de la pregunta',
+    window.Composa.minuts(q([dif(1), dif(2), dif(3)]), banc) === 12);
+  comprova('el perfil de la prova no canvia els minuts d\'una pregunta',
+    window.Composa.minutsPregunta({ dif: 1, nivell: 3 }) === 3 &&
+    window.Composa.minutsPregunta({ dif: 3, nivell: 1 }) === 5);
+  comprova('el material propi compta pel nivell',
+    window.Composa.minutsPregunta({ gen: 'x', dif: 1, nivell: 3 }) === 5);
+  comprova('una pregunta desconeguda compta com a complexitat mitjana',
     window.Composa.minuts([{ itemId: 'no-existeix' }], banc) === M[2]);
-  comprova('més nivell, més minuts', M[1] < M[2] && M[2] < M[3]);
+  comprova('més complexitat, més minuts', M[1] < M[2] && M[2] < M[3]);
   /* Una prova de mínims de 10 preguntes ha de cabre en una hora de classe. */
-  const minims10 = window.Composa.composa(
     { ...base, perfil: 'minims', sabers: cursos[1].sabers.map(s => s.id), nombre: 10, llavor: 'T' },
     banc, sp);
   comprova('10 preguntes de mínims caben en 55 minuts',

@@ -1239,9 +1239,9 @@
     $('#temps-de').textContent = estat.preguntes.length ? 'de ' + d : '';
     el.title = estat.preguntes.length
       ? (t > d ? 'Probablement massa llarga per a ' + d + ' minuts. ' : '') +
-        'Estimació: ' + window.Composa.MINUTS_NIVELL[1] + ' min per pregunta de nivell 1, ' +
-        window.Composa.MINUTS_NIVELL[2] + ' de nivell 2 i ' +
-        window.Composa.MINUTS_NIVELL[3] + ' de nivell 3.'
+        'Estimació: ' + window.Composa.MINUTS_COMPLEXITAT[1] + ' min per pregunta directa, ' +
+        window.Composa.MINUTS_COMPLEXITAT[2] + ' de complexitat mitjana i ' +
+        window.Composa.MINUTS_COMPLEXITAT[3] + ' si demana més estratègia.'
       : '';
   }
 
