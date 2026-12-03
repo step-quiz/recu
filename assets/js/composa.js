@@ -309,19 +309,32 @@
     return { grups: grups, etiquetes: etiquetes };
   }
 
-  /* Minuts que necessita un alumne de recuperació per a una pregunta,
-     segons el nivell. No surten dels passos de la resolució: mesurats, els
-     tres nivells en tenen de mitjana gairebé els mateixos (1,8, 2,0 i 2,1).
-     El que els separa és la lectura i la mena de nombres, que és justament
-     el que mesura el nivell. Són una estimació: si amb els teus grups les
-     proves et surten sistemàticament curtes o llargues, es toca aquí. */
-  var MINUTS_NIVELL = { 1: 4, 2: 6, 3: 9 };
+  /* Minuts que necessita un alumne de recuperació per a una pregunta, segons
+     la seva COMPLEXITAT: 3 si és molt directa, 4 si és de complexitat mitjana
+     i 5 si demana més estratègia. És la `dif` (1-3) que cada pregunta del
+     banc de `repas` ja porta; no té res a veure amb el perfil de la prova
+     (mínims, normal, exigent), que només decideix QUINES preguntes entren.
+     El material propi (`gen`) porta sempre `dif` 1 sense que vulgui dir res;
+     per a ell, l'únic senyal de complexitat és el nivell (1-3). Les
+     preguntes sense dades compten 4. Són una estimació: si amb els teus
+     grups les proves surten sistemàticament curtes o llargues, es toca aquí. */
+  var MINUTS_COMPLEXITAT = { 1: 3, 2: 4, 3: 5 };
 
-  /** Temps estimat de la prova, en minuts. Les preguntes pròpies compten com a nivell 2. */
+  /** Complexitat (1-3) d'una pregunta del banc. */
+  function complexitat(it) {
+    if (!it) return 2;
+    return it.gen ? it.nivell : it.dif;
+  }
+
+  /** Minuts estimats d'una pregunta. */
+  function minutsPregunta(it) {
+    return MINUTS_COMPLEXITAT[complexitat(it)] || MINUTS_COMPLEXITAT[2];
+  }
+
+  /** Temps estimat de la prova, en minuts. */
   function minuts(preguntes, banc) {
     return preguntes.reduce(function (a, q) {
-      var it = banc[q.itemId];
-      return a + (MINUTS_NIVELL[it && it.nivell] || MINUTS_NIVELL[2]);
+      return a + minutsPregunta(banc[q.itemId]);
     }, 0);
   }
 
@@ -329,7 +342,8 @@
     composa: composa,
     agrupa: agrupa,
     minuts: minuts,
-    MINUTS_NIVELL: MINUTS_NIVELL,
+    minutsPregunta: minutsPregunta,
+    MINUTS_COMPLEXITAT: MINUTS_COMPLEXITAT,
     reparteix: reparteix,
     puntua: puntua,
     puntsMinims: puntsMinims,

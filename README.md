@@ -127,13 +127,14 @@ separades, desmarca *Agrupa apartats* a la secció *Format del full*.
 **Temps estimat.** A dalt del panell, al costat de «La prova», surt quant
 tardarà l'alumne a fer la prova contra la *Durada (minuts)* que té (per defecte
 55, una hora de classe; es canvia a *Punts, temps i ordre*): en verd si hi cap, en ambre
-si probablement no. Compta 4 minuts per pregunta de nivell 1, 6 de nivell 2 i 9
-de nivell 3 (les pròpies, com a nivell 2). No surt dels passos de la resolució:
-mesurats, els tres nivells en tenen de mitjana gairebé els mateixos (1,8, 2,0 i
-2,1); el que els separa és la lectura i la mena de nombres, que és justament el
-que mesura el nivell. És una estimació: si amb els teus grups les proves surten
-sistemàticament curtes o llargues, els tres valors són a `MINUTS_NIVELL`, a
-`assets/js/composa.js`. Una prova de mínims de 10 preguntes surt a uns 40
+si probablement no. Compta els minuts segons la *complexitat* de cada pregunta, no segons el perfil
+de la prova: 3 minuts si és molt directa, 4 si és de complexitat mitjana i 5 si
+demana més estratègia. És la `dif` (1-3) que cada pregunta del banc de `repas`
+ja porta; el perfil (mínims, normal, exigent) només decideix quines preguntes
+entren. El material propi no té una `dif` útil (és sempre 1) i compta pel seu
+nivell (1-3). Una pregunta desconeguda compta 4. És una estimació: si amb els
+teus grups les proves surten sistemàticament curtes o llargues, els tres valors
+són a `MINUTS_COMPLEXITAT`, a `assets/js/composa.js`. Una prova de mínims de 10 preguntes surt a uns 42
 minuts. La durada es desa amb *Desa com a valors inicials* i a l'adreça.
 
 **El nivell d'una pregunta concreta.** Al panell de la dreta, clicant una
