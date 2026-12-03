@@ -440,6 +440,8 @@ la regla de tres, l'àrea i el volum.
 
 ---
 
+**Ítems dependents.** Dos ítems del banc de `repas` (`f7-148b`, `f10-302b`) només tenen sentit després de l'apartat anterior del seu exercici. A `app.js` hi ha la llista `DEPENDENTS`: surten de `saber.items` en carregar-se i no entren mai al sorteig (ni en generar la prova, ni en canviar una pregunta per una altra). Continuen a `banc` perquè els enllaços desats no es trenquin.
+
 ## Estructura
 
     index.html                  l'eina sencera (una sola pàgina)

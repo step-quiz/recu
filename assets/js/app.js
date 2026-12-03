@@ -73,9 +73,19 @@
     return l;
   }
 
+  /* Ítems que només tenen sentit després d'un altre apartat del seu
+     exercici de `repas` («amb les mateixes dades de l'apartat anterior»,
+     «I una amb el vèrtex…?»). Triats sols, l'enunciat parla de coses que
+     l'alumne no ha vist, i la figura de f7-148b fins i tot en dóna la
+     resposta. Surten del sorteig (es treuen de `saber.items`, que fan
+     servir tant `app.js` com `composa.js`); `banc` els conserva, de manera
+     que els enllaços ja desats continuen funcionant. */
+  var DEPENDENTS = { 'f7-148b': 1, 'f10-302b': 1 };
+
   var sabersPerId = buit(), ordreSabers = [], cursDeSaber = buit();
   MAPA.cursos.forEach(function (c) {
     c.sabers.forEach(function (s) {
+      s.items = s.items.filter(function (id) { return !DEPENDENTS[id]; });
       sabersPerId[s.id] = s;
       cursDeSaber[s.id] = c.id;     // l'id del curs NO és sempre el prefix de 4 lletres («4eso-apl»)
       ordreSabers.push(s.id);
