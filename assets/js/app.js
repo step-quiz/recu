@@ -1449,7 +1449,7 @@
       if (text(d.in, 2000)) estat.cfg.instruccions = instruccions(d.in);
       if (text(d.al, 200)) estat.cfg.alumne = d.al;
       if (text(d.gr, 60)) estat.cfg.grup = d.gr;
-      if (text(d.da, 10) && /^\d{4}-\d{2}-\d{2}$/.test(d.da)) estat.cfg.data = d.da;
+      if (d.da === '' || (text(d.da, 10) && /^\d{4}-\d{2}-\d{2}$/.test(d.da))) estat.cfg.data = d.da;
       if (d.ag != null) estat.cfg.agrupa = !!d.ag;
       if (nombre(d.du, 5, 600)) estat.spec.durada = Math.round(d.du);
 
@@ -1624,7 +1624,8 @@
         return;
       }
       if (ev.target.classList.contains('tria-data')) {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(ev.target.value)) estat.cfg.data = ev.target.value;
+        /* Valor buit («Esborra» del calendari): la data es deixa en blanc. */
+        if (ev.target.value === '' || /^\d{4}-\d{2}-\d{2}$/.test(ev.target.value)) estat.cfg.data = ev.target.value;
         pintaFull();
         desaAlHash();
       }

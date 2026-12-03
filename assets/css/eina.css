@@ -560,7 +560,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dades th,.dades td{border:.5px solid #888;padding:.8mm 2.5mm;text-align:center}
 .dades th{background:#F0F0F0;font-size:12pt}
 .figura{max-width:52mm;height:auto;color:#000;overflow:visible;--fig-plena:#EFEFEF;--fig-marca:#000}
-.fig-etq{font:600 12px var(--ui);fill:#000}
+.fig-etq{font:600 24px var(--ui);fill:#000}
 .fig-etq.petita{font-size:10.5px;fill:#333}
 
 /* espai de resposta: quadrícula de 5 mm, com el paper de mates */
