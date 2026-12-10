@@ -1339,6 +1339,150 @@
      nets. Els tipus d'exercici (Caça l'error, Quina família?, Decideix…)
      vénen de les activitats d'estudi del llibre `4eso-apl`.
      ===================================================================== */
+  /* ------------------------------------------------- notació científica (3r) */
+  var SCI = ['3eso-num-cientifica'];
+
+  /** Grups de tres xifres amb espai fi: 45\,000\,000. Només la part entera. */
+  function milers(s) {
+    var o = '';
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) o += '\\,';
+      o += s.charAt(i);
+    }
+    return o;
+  }
+
+  function zeros(n) { return new Array(n + 1).join('0'); }
+
+  /** Les xifres `d` (p. ex. «37») per 10^e, escrit amb coma decimal, sense
+      passar pel flotant: d = 37, e = 5 -> «3{,}7·10^5» = 370 000. */
+  function decimalDe(d, e) {
+    var s = String(d);
+    // el valor és 0,s × 10^(e + 1) quan la mantissa és d/10 (una xifra entera)
+    var pos = e + 1; // posició de la coma respecte del començament de s
+    if (pos >= s.length) return milers(s + zeros(pos - s.length));
+    if (pos > 0) return milers(s.slice(0, pos)) + '{,}' + s.slice(pos);
+    return '0{,}' + zeros(-pos) + s;
+  }
+
+  function mantissa(d) { var s = String(d); return s.charAt(0) + '{,}' + s.slice(1); }
+
+  function potDeu(e) { return '10^{' + e + '}'; }
+
+  /** Xifres significatives d'una mantissa amb un decimal: 11..99 sense zero final. */
+  function xifresSci(r) {
+    var d;
+    do { d = r.entre(11, 99); } while (d % 10 === 0);
+    return d;
+  }
+
+  /** Exponent gran (nombres de cinc a set xifres) o petit (0,00xx). Es
+      separen en generadors diferents: el mesurador de nivell penalitza els
+      nombres grans, i així cada generador té un nivell estable. */
+  function expSci(r, gran) {
+    return gran ? r.entre(4, 6) : -r.entre(3, 5);
+  }
+
+  [false, true].forEach(function (gran) {
+  reg({
+    id: gran ? 'sci-escriu-gran' : 'sci-escriu', capCal: true, sabers: SCI, nivell: 1,
+    cap: 'Escriu aquest nombre en notació científica.',
+    fn: function (r) {
+      var d = xifresSci(r), e = expSci(r, gran);
+      var verb = e > 0 ? 'Movem la coma ' + e + ' llocs cap a l\'esquerra, fins que a davant només hi ha una xifra diferent de zero: $' + mantissa(d) + '$.' :
+                         'Movem la coma ' + (-e) + ' llocs cap a la dreta, fins que a davant hi ha una xifra diferent de zero: $' + mantissa(d) + '$.';
+      return {
+        enunciat: '$' + decimalDe(d, e) + '$',
+        resposta: '$' + mantissa(d) + ' \\cdot ' + potDeu(e) + '$',
+        passos: [verb,
+                 'L\'exponent compta els llocs que s\'ha mogut la coma, i és ' +
+                 (e > 0 ? 'positiu perquè el nombre és gran' : 'negatiu perquè el nombre és petit') +
+                 ': $' + potDeu(e) + '$.',
+                 '$' + mantissa(d) + ' \\cdot ' + potDeu(e) + '$']
+      };
+    }
+  });
+
+  reg({
+    id: gran ? 'sci-decimal-gran' : 'sci-decimal', capCal: true, sabers: SCI, nivell: gran ? 2 : 1,
+    cap: 'Escriu aquest nombre amb tots els seus dígits.',
+    fn: function (r) {
+      var d = xifresSci(r), e = expSci(r, gran);
+      return {
+        enunciat: '$' + mantissa(d) + ' \\cdot ' + potDeu(e) + '$',
+        resposta: '$' + decimalDe(d, e) + '$',
+        passos: ['L\'exponent és $' + e + '$: movem la coma ' + Math.abs(e) + ' llocs cap a ' +
+                 (e > 0 ? 'la dreta' : 'l\'esquerra') + ', afegint zeros si cal.',
+                 '$' + decimalDe(d, e) + '$']
+      };
+    }
+  });
+  });
+
+  reg({
+    id: 'sci-ajusta', capCal: true, sabers: SCI, nivell: 1,
+    cap: 'Aquest nombre no està ben escrit en notació científica. Escriu-lo correctament.',
+    fn: function (r) {
+      var d = xifresSci(r), m = r.entre(2, 6), e = r.entre(-6, 6), mal, bo, pas;
+      // mantissa sencera de dues xifres (10 a 99) o decimal menor que 1
+      if (r.enter(2) === 0) {
+        mal = d + ' \\cdot ' + potDeu(e);
+        bo = mantissa(d) + ' \\cdot ' + potDeu(e + 1);
+        pas = 'La mantissa ha de ser un nombre entre $1$ i $10$: $' + d + ' = ' + mantissa(d) +
+              ' \\cdot 10$, i els dos factors $10$ se sumen als exponents: $' + (e + 1) + '$.';
+      } else {
+        mal = '0{,}' + d + ' \\cdot ' + potDeu(e);
+        bo = mantissa(d) + ' \\cdot ' + potDeu(e - 1);
+        pas = 'La mantissa ha de ser un nombre entre $1$ i $10$: $0{,}' + d + ' = ' + mantissa(d) +
+              ' : 10$, i per això a l\'exponent se\'n resta $1$: $' + (e - 1) + '$.';
+      }
+      return { enunciat: '$' + mal + '$', resposta: '$' + bo + '$',
+               passos: [pas, '$' + bo + '$'] };
+    }
+  });
+
+  var SCI_PROD = [[2, 3], [2, 4], [3, 3], [1, 5], [2, 2], [3, 2], [4, 2], [1, 7], [4, 1], [2, 1]];
+
+  reg({
+    id: 'sci-producte', capCal: true, sabers: SCI, nivell: 1,
+    cap: 'Calcula i dona el resultat en notació científica.',
+    fn: function (r) {
+      var p = r.tria(SCI_PROD), m = r.entre(2, 6) * (r.enter(2) ? 1 : -1),
+          n = r.entre(2, 6) * (r.enter(2) ? 1 : -1);
+      var res = p[0] * p[1] + ' \\cdot ' + potDeu(m + n);
+      return {
+        enunciat: '$(' + p[0] + ' \\cdot ' + potDeu(m) + ') \\cdot (' + p[1] + ' \\cdot ' + potDeu(n) + ')$',
+        resposta: '$' + res + '$',
+        passos: ['Multipliquem les mantisses i, per separat, les potències de $10$: $(' + p[0] +
+                 ' \\cdot ' + p[1] + ') \\cdot (' + potDeu(m) + ' \\cdot ' + potDeu(n) + ')$.',
+                 'Les potències de la mateixa base se sumen els exponents: $' + m + ' + ' +
+                 (n < 0 ? '(' + n + ')' : n) + ' = ' + (m + n) + '$.',
+                 '$' + res + '$']
+      };
+    }
+  });
+
+  var SCI_QUOC = [[6, 2], [8, 2], [9, 3], [8, 4], [6, 3], [4, 2], [9, 1], [5, 1], [8, 1], [6, 1]];
+
+  reg({
+    id: 'sci-quocient', capCal: true, sabers: SCI, nivell: 1,
+    cap: 'Calcula i dona el resultat en notació científica.',
+    fn: function (r) {
+      var p = r.tria(SCI_QUOC), m = r.entre(2, 8) * (r.enter(2) ? 1 : -1),
+          n = r.entre(2, 6) * (r.enter(2) ? 1 : -1);
+      var res = (p[0] / p[1]) + ' \\cdot ' + potDeu(m - n);
+      return {
+        enunciat: '$(' + p[0] + ' \\cdot ' + potDeu(m) + ') : (' + p[1] + ' \\cdot ' + potDeu(n) + ')$',
+        resposta: '$' + res + '$',
+        passos: ['Dividim les mantisses i, per separat, les potències de $10$: $(' + p[0] + ' : ' +
+                 p[1] + ') \\cdot (' + potDeu(m) + ' : ' + potDeu(n) + ')$.',
+                 'En dividir potències de la mateixa base es resten els exponents: $' + m + ' - ' +
+                 (n < 0 ? '(' + n + ')' : n) + ' = ' + (m - n) + '$.',
+                 '$' + res + '$']
+      };
+    }
+  });
+
   var REA = '4eso-apl-num-reals', PCT = '4eso-apl-num-percentatge',
       REP = '4eso-apl-esp-repas', LLE = '4eso-apl-alg-llenguatge',
       EQ2 = '4eso-apl-alg-equacio2', QUA = '4eso-apl-alg-quadratica',

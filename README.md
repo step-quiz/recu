@@ -255,7 +255,7 @@ perquè allà la posició curricular no vol dir res.
 
 El dau només pot existir on la pregunta ve d'un generador. Les 878 preguntes que
 venen del banc de `repas` són text ja escrit i no es poden reparametritzar; les
-766 pròpies sí, i el pou és infinit. 59 dels setanta-sis sabers tenen
+808 pròpies sí, i el pou és infinit. 60 dels setanta-sis sabers tenen
 material propi, i a aquests, a la pràctica, no se'ls acaben mai les preguntes. Per decidir si una pregunta et va bé, l'has d'estar mirant.
 
 El carril dels botons queda dins de la caixa de la pregunta (un `padding-left`
@@ -312,7 +312,7 @@ tenies.
 ```
 El .docx del departament  →  l'estructura: 76 sabers, amb les seves hores
 repas (banc de 1029 items)→  878 preguntes, amb les seves solucions
-assets/js/generadors.js   →  766 preguntes pròpies, i infinites variants
+assets/js/generadors.js   →  808 preguntes pròpies, i infinites variants
 llibre (296 PDFs)         →  referències per saber (al mapa; ara no es mostren)
 Mates amb Bogdan (12 PDF) →  material d'ampliació (al mapa; ara no es mostra)
 ```
@@ -320,7 +320,7 @@ Mates amb Bogdan (12 PDF) →  material d'ampliació (al mapa; ara no es mostra)
 Les referències al llibre i a Mates amb Bogdan les feia servir el *pla de repàs*,
 que s'ha tret de l'eina. `compila.py` les continua escrivint a `mapa.js`.
 
-Són **1644 preguntes** al catàleg. Un cop compilades, l'eina no distingeix les
+Són **1686 preguntes** al catàleg. Un cop compilades, l'eina no distingeix les
 d'un origen de les de l'altre.
 Els enunciats, les figures SVG i les resolucions són literalment els de `repas`;
 el que canvia és que aquí es fan servir com a **resposta oberta**, sense les
@@ -452,11 +452,11 @@ la regla de tres, l'àrea i el volum.
     assets/js/composa.js        repartiment i tria de preguntes (funció pura)
     assets/js/full.js           construcció dels dos documents imprimibles (prova i correcció)
     assets/js/app.js            controlador: arbre, estat i render
-    assets/js/banc.js           GENERAT — els 1644 ítems amb solució
+    assets/js/banc.js           GENERAT — els 1686 ítems amb solució
     assets/js/mapa.js           GENERAT — currículum, cobertura i índex del llibre
     assets/lib/katex/           KaTeX en local
 
-    assets/js/generadors.js     els 131 generadors del material propi
+    assets/js/generadors.js     els 138 generadors del material propi
 
     tools/mapa_curricular.py    el mapa saber → fonts. AQUÍ es toca el currículum
     tools/compila.py            genera banc.js i mapa.js (necessita Node)
@@ -652,7 +652,7 @@ La compilació s'atura si el nivell que declara un generador no és el que mesur
 
 ```sh
 node tools/tests.js               # 200 comprovacions de la lògica, cap dependència
-node tools/genera.js --comprova   # els 131 generadors sobre 26 200 variants
+node tools/genera.js --comprova   # els 138 generadors sobre 27 600 variants
 python3 tools/prova_compilacio.py # banc.js i mapa.js al dia, compilació determinista
 node tools/prova.js               # unes 75 comprovacions en un navegador de debò
 ```
