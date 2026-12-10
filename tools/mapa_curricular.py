@@ -279,7 +279,7 @@ SABERS_3ESO = [
          detall="Potències de base 10 amb exponent positiu o negatiu. Aproximar "
                 "nombres i expressar-los en notació científica. Multiplicar i dividir "
                 "en notació científica.",
-         repas=[(2, "verifica", None)],
+         repas=[],
          llibre=[("3eso", 2, None)], bogdan=["nombres-reals"]),
 
     dict(id="3eso-esp-semblanca", sentit="espacial", titol="Semblança i teorema de Tales", hores=6,
