@@ -378,9 +378,26 @@ def repas_compilat(sortida, avisa=True):
     mapa = llegeix_generat(os.path.join(sortida, "mapa.js"))
     items = {it["id"]: it for it in banc["items"] if it["full"] != 0}
     per_saber, avisos = {}, []
+    # El `repas` de cada saber a `mapa_curricular.py` pot haver canviat des de
+    # l'última compilació completa. Es pot ESTRÈNYER sense les fonts (un ítem
+    # que ja no encaixa amb cap (full, bloc, exercicis) del saber en surt),
+    # però no ampliar. Sense això, un saber que perd el `repas` conservava els
+    # ítems vells al banc.
+    def encaixa(it, spec):
+        return any(it["full"] == f and it["bloc"] == b and (ex is None or it["ex"] in ex)
+                   for (f, b, ex) in spec)
+    spec_de = {s["id"]: s["repas"] for curs in CURSOS for s in curs["sabers"]}
     for c in mapa["cursos"]:
         for s in c["sabers"]:
-            per_saber[s["id"]] = [g for g in s["items"] if g in items]
+            if s["id"] in spec_de:
+                per_saber[s["id"]] = [g for g in s["items"] if g in items
+                                      and encaixa(items[g], spec_de[s["id"]])]
+            else:
+                per_saber[s["id"]] = [g for g in s["items"] if g in items]
+    usats = {g for ids in per_saber.values() for g in ids}
+    # Cada ítem només es queda els sabers que encara el reclamen.
+    items = {g: dict(it, sabers=[sid for sid, ids in per_saber.items() if g in ids])
+             for g, it in items.items() if g in usats}
     for curs in CURSOS:
         for s in curs["sabers"]:
             if avisa and s["id"] not in per_saber and s["repas"]:
