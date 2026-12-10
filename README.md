@@ -627,8 +627,9 @@ python3 tools/compila.py --nomes-propis
 
 Refà el material propi i el mapa i reaprofita la part de repàs del `banc.js` que
 ja hi ha. Sense cap canvi, dona un `banc.js` idèntic byte a byte. El que no pot
-fer és canviar quins ítems de repàs van a cada saber (la llista `repas`, els
-`VETOS`, els `EXCLOSOS`): per a això cal la compilació completa.
+fer és *afegir* ítems de repàs a un saber: sí que els pot treure (si l'`repas` d'un saber s'estreny o es buida,
+els ítems que ja no hi encaixen en surten), però afegir-ne, i canviar els
+`VETOS` o els `EXCLOSOS`, vol la compilació completa.
 
 La compilació s'atura si el nivell que declara un generador no és el que mesura
 `calcula_nivell`: el navegador fa servir el declarat per a les variants noves
