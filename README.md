@@ -1,7 +1,7 @@
-# Prova de recuperació — Matemàtiques 1r, 2n, 3r i 4t d'ESO (Aplicades i Acadèmiques)
+# Prova de recuperació — Matemàtiques 1r, 2n, 3r i 4t d'ESO (Matemàtiques A i B)
 
 Lloc estàtic per muntar l'examen global de recuperació d'un alumne que arrossega
-les matemàtiques d'un curs anterior (3r que recupera 2n, 4t que recupera 3r…). Cursos: 1r, 2n, 3r, **4t d'ESO · Aplicades** i **4t d'ESO · Acadèmiques**. HTML, CSS i JavaScript vainilla: cap build,
+les matemàtiques d'un curs anterior (3r que recupera 2n, 4t que recupera 3r…). Cursos: 1r, 2n, 3r, **4t d'ESO · Matemàtiques A** (`4eso-apl`, abans «Aplicades») i **4t d'ESO · Matemàtiques B** (`4eso-aca`, abans «Acadèmiques»). HTML, CSS i JavaScript vainilla: cap build,
 cap servidor, cap dependència externa. **Obre `index.html` amb doble clic.**
 
 Genera dos documents des d'una sola selecció de continguts:
@@ -9,7 +9,7 @@ Genera dos documents des d'una sola selecció de continguts:
 | Document | Per a qui | Què porta |
 |---|---|---|
 | **Prova** | l'alumne | enunciats numerats, punts, i espai quadriculat per respondre |
-| **Full de correcció** | el professor | una taula per pregunta, amb un espai entre taules: «Enunciat», l'enunciat copiat i numerat com a la prova, «Solució \| Passos» i, a sota, la solució (30 %) i els passos a), b), c)… (70 %); en una pàgina a part, la graella de puntuació |
+| **Full de correcció** | el professor | una taula per pregunta, amb un espai entre taules: «Enunciat», l'enunciat copiat i numerat com a la prova, «Solució \| Passos» i, a sota, la solució (30 %) i els passos numerats 1., 2., 3.… (70 %); en una pàgina a part, la graella de puntuació |
 
 ---
 
@@ -59,10 +59,13 @@ vegada: continguts marcats, nivell, criteri de punts, format del full i
 capçalera. No s'hi desen el nom de l'alumne, el grup, la data ni el
 codi de la tria, perquè aquests han de començar de zero cada cop.
 
-Cada prova té un **codi de cinc caràcters**, que no surt enlloc a la vista (ni
-al panell ni al peu dels fulls, que no en porten): el guarda l'adreça de la
-pàgina. Mateix codi, mateixa prova, sempre, així que pots desar l'enllaç i
-recuperar l'examen mesos després. Per fer un altre model del mateix examen:
+L'adreça de la pàgina guarda la **llista exacta de preguntes** de la prova, de
+manera que pots desar l'enllaç i recuperar l'examen més endavant. Atenció: la
+llista guarda identificadors, no el text; si després es toca un generador o es
+recompila el banc amb un repàs nou, l'enllaç pot mostrar una altra cosa. El
+registre oficial d'una prova feta és el **PDF desat**. A més, cada prova té un
+**codi de cinc caràcters** (invisible: només és a l'adreça) que fixa la tria
+que fa `Ctrl+G`. Per fer un altre model del mateix examen:
 prem `Ctrl+G` (ja no hi ha botó «Altres preguntes» al panell) i torna a imprimir.
 
 Les instruccions per a l'alumne comencen amb només «Instruccions: »: clica-hi
@@ -146,7 +149,7 @@ d'aquell nivell— fins que la tornis a posar a «general».
 Serveix per al cas que ho va motivar: una prova de mínims amb un parell de
 preguntes més exigents, sense haver de tocar el nivell general.
 
-Els nivells que un contingut no té surten **desactivats**: només 49 dels 76
+Els nivells que un contingut no té surten **desactivats**: només 48 dels 76
 en tenen els tres. Angles de 1r d'ESO, per exemple, té 25 preguntes i totes de
 nivell 1.
 
@@ -196,7 +199,7 @@ l'encapçalament (`capCal`: l'enunciat és una dada solta, com «$3850$») o que
 necessita la figura (`figuraCal`: la pregunta *és* el dibuix). Aquests dos
 elements es continuen imprimint encara que el professor apagui les opcions
 corresponents, perquè si no el full sortiria amb preguntes que no es poden
-respondre. Els declara el generador; per als 811 ítems de `repas` els dedueix
+respondre. Els declara el generador; per als 878 ítems de `repas` els dedueix
 el compilador. Una comprovació de `tests.js` recorre les quatre combinacions
 dels dos interruptors i verifica que cap ítem no es quedi buit amb cap.
 
@@ -229,7 +232,7 @@ espai, els seus punts i les seves icones, i compta com una pregunta més.
 Amb les preguntes del banc de `repas`, que són text fix i no poden canviar de
 nombres, el `+` afegeix el següent apartat **del mateix exercici del banc** que
 no sigui a la prova (f1-24a → f1-24b → f1-24c…), del mateix nivell si n'hi ha.
-473 de les 592 preguntes de `repas` tenen germans així. Quan s'han acabat, el
+739 de les 878 preguntes de `repas` tenen germans així. Quan s'han acabat, el
 `+` desapareix. Tampoc no surt on no hi ha consigna, que és el que uneix els
 apartats (*Comprensió lectora*, per exemple). Amb *Agrupa apartats*
 desmarcat, les variants surten com a preguntes separades.
@@ -255,15 +258,16 @@ perquè allà la posició curricular no vol dir res.
 
 El dau només pot existir on la pregunta ve d'un generador. Les 878 preguntes que
 venen del banc de `repas` són text ja escrit i no es poden reparametritzar; les
-808 pròpies sí, i el pou és infinit. 60 dels setanta-sis sabers tenen
-material propi, i a aquests, a la pràctica, no se'ls acaben mai les preguntes. Per decidir si una pregunta et va bé, l'has d'estar mirant.
+808 pròpies del catàleg sí, però el pou de cada generador té un límit: sobre
+3.000 tirades, 81 dels 138 generadors donen 30 preguntes diferents o menys (molts
+trien d'una llista fixa). 60 dels setanta-sis sabers tenen material propi. Per decidir si una pregunta et va bé, l'has d'estar mirant.
 
 El carril dels botons queda dins de la caixa de la pregunta (un `padding-left`
 amb un `margin-left` negatiu igual), de manera que el contingut no es mou i
 l'alçada tampoc —que és el que mesura el comptador de pàgines— però passar-hi
 el ratolí ja compta com a estar sobre la pregunta. I la barra inactiva porta
-`pointer-events:none`: amb l'espai de resposta a 0 la barra fa 133 px i la
-pregunta 21, o sigui que sobresurt, i un element amb `opacity:0` segueix rebent
+`pointer-events:none`: amb l'espai de resposta a 0 la barra és més alta que la
+pregunta, o sigui que sobresurt, i un element amb `opacity:0` segueix rebent
 clics. `tools/prova.js` comprova tots els botons amb l'espai més atapeït.
 
 Les icones fan 22 px, són gris fosc i van separades 15 px. Amb el ratolí a
@@ -356,7 +360,7 @@ Circumferència i cercle, Semblança.
 
 ### El material propi: `assets/js/generadors.js`
 
-Cent onze generadors deterministes que produeixen preguntes amb solució i
+Cent trenta-vuit generadors deterministes que produeixen preguntes amb solució i
 passos, i figures SVG on calen. El criteri és el que va sortir de revisar
 proves impreses:
 
@@ -417,8 +421,8 @@ al fitxer:
 
 ### El material de nivell 1 de cada saber
 
-Tots els sabers en tenen almenys sis de nivell 1 menys un (*Cossos de
-revolució*, amb cinc), i l'informe de `compila.py` marca els que es quedin
+Tots els sabers en tenen almenys sis de nivell 1 menys dos (*Escala* de 1r i
+*Cossos de revolució* de 2n, amb cinc), i l'informe de `compila.py` marca els que es quedin
 sense cap («el perfil mínims no els podrà fer servir»). Onze generadors
 s'han escrit expressament per als continguts que en tenien menys:
 
@@ -485,7 +489,7 @@ LaTeX: sense KaTeX l'examen surt imprès amb `$3x-4x^2$` en cru. La carpeta
 
 ---
 
-## 4t d'ESO · Aplicades
+## 4t d'ESO · Matemàtiques A (`4eso-apl`)
 
 És el quart curs de l'eina (`id` `4eso-apl`, sabers `4eso-apl-…`). Segueix el
 *Repartiment de continguts* de 4t, **sense el que Aplicades no fa**, que és el que
@@ -503,8 +507,9 @@ reals (8), percentatge (12), repàs previ de Pitàgores i semblança (4), llengu
 algebraic i identitats (8), equació de 2n grau (8), funció quadràtica (8),
 magnituds inversament proporcionals (6), funció exponencial (6), variable
 estadística (10), combinatòria (8) i probabilitat (10). Els sistemes d'equacions i
-les inequacions de la UD10 del llibre **no hi són**: no són al Repartiment de 4t
-(són de 3r). Les unitats del llibre (`llibre=[("4eso-apl", ud, …)]`) estan
+les inequacions de la UD10 del llibre **no hi són**: no són al Repartiment de 4t.
+Les inequacions, però, tampoc no són a 3r, i el Decret 175/2022 les posa a 4t:
+estan pendents d'afegir a 4t. Les unitats del llibre (`llibre=[("4eso-apl", ud, …)]`) estan
 referenciades, però, com a la resta, no es mostren.
 
 El material ve de dos llocs:
@@ -541,7 +546,7 @@ quatre lletres dels sabers (`4eso-apl`, no `4eso`); `app.js` ho resol amb un map
 
 ---
 
-## 4t d'ESO · Acadèmiques
+## 4t d'ESO · Matemàtiques B (`4eso-aca`)
 
 És el cinquè curs (`id` `4eso-aca`, sabers `4eso-aca-…`) i segueix el *Repartiment de
 continguts* de 4t **sencer**: tot el que fa Aplicades i, a més, el que Aplicades no fa.

@@ -5,7 +5,7 @@ Compila el banc de preguntes i el mapa curricular de l'eina.
   python3 tools/compila.py --repas <ruta-a-repas-main> --llibre <ruta-a-llibre-main>
 
 Llegeix els dotze `data/fullN.js` de repàs, es queda només amb els ítems que
-el mapa curricular assigna a algun saber de 1r, 2n o 3r d'ESO, i escriu:
+el mapa curricular assigna a algun saber de 1r a 4t d'ESO, i escriu:
 
   assets/js/banc.js   window.BANC = {items:[...]}   enunciats + solucions
   assets/js/mapa.js   window.MAPA = {cursos:[...]}  currículum + cobertura

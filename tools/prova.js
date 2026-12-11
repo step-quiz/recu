@@ -101,7 +101,7 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
 
   const inici = await pag.evaluate(() => ({
     sabers: document.querySelectorAll('.saber').length,
-    llavor: JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))).l,
+    llavor: JSON.parse(window.Full.deBase64(location.hash.slice(1))).l,
     tria: !!document.querySelector('#llavor, #model')
   }));
   comprova('es llisten els continguts', inici.sabers >= 50, inici.sabers);
@@ -158,8 +158,8 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
     }));
     comprova('«Tot el curs» de 4t Aplicades desplega els seus 12 continguts',
       q4.sabers === 12 && q4.preguntes === 12, JSON.stringify(q4));
-    comprova('el subtítol diu «4t d\'ESO · Aplicades»',
-      q4.subtitol === 'Continguts de 4t d\'ESO · Aplicades', q4.subtitol);
+    comprova('el subtítol diu «4t d\'ESO · Matemàtiques A»',
+      q4.subtitol === 'Continguts de 4t d\'ESO · Matemàtiques A', q4.subtitol);
     await pq.close();
     /* 4t Acadèmiques: mateix mecanisme, 14 continguts. */
     const pb = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
@@ -175,8 +175,8 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
     }));
     comprova('«Tot el curs» de 4t Acadèmiques desplega els seus 14 continguts',
       q5.sabers === 14 && q5.preguntes === 14 && q5.apl === 0, JSON.stringify(q5));
-    comprova('el subtítol diu «4t d\'ESO · Acadèmiques»',
-      q5.subtitol === 'Continguts de 4t d\'ESO · Acadèmiques', q5.subtitol);
+    comprova('el subtítol diu «4t d\'ESO · Matemàtiques B»',
+      q5.subtitol === 'Continguts de 4t d\'ESO · Matemàtiques B', q5.subtitol);
     await pb.close();
   }
 
@@ -373,7 +373,7 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
       const cs = getComputedStyle(document.querySelector(sel));
       return /^"?Times New Roman/.test(cs.fontFamily) && cs.fontSize === '16px';
     })));
-  comprova('els passos van amb a), b), c)', /lower-alpha/.test(correccio.marcador), correccio.marcador);
+  comprova('els passos van numerats 1., 2., 3. (no a), b): xocarien amb els apartats)', /counter\(pas\)/.test(correccio.marcador) && !/lower-alpha/.test(correccio.marcador), correccio.marcador);
   /* La graella, sempre en una pàgina nova. Es mira la regla d'impressió i
      no el nombre de pàgines del PDF: comparar el PDF amb graella i sense
      depenia de les preguntes que sortien a l'atzar i fallava algun cop. */
@@ -578,6 +578,45 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
     mida.ample);
   comprova('a 1280 px el zoom automàtic el fa cabre sense barra horitzontal',
     !mida.sobresurt, mida.zoom);
+
+  console.log('Graella de correcció amb 30 preguntes');
+  /* Abans era una sola fila de columnes: amb 20 preguntes ja sortia del
+     marge i amb 30 el PDF perdia les columnes 29, 30 i «Total». */
+  const pg = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
+  await pg.goto(URL_EINA);
+  await pg.waitForTimeout(400);
+  await pg.click('[data-curs="3eso"]');
+  await pg.click('[data-curs="2eso"]');
+  await pg.evaluate(() => { const n = document.querySelector('#nombre'); n.value = 30; n.dispatchEvent(new Event('change')); });
+  await pg.click('[data-doc="clau"]');
+  await pg.waitForTimeout(400);
+  const graella = await pg.evaluate(() => {
+    const f = document.querySelector('#full'), cs = getComputedStyle(f);
+    const ample = f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const taules = [...document.querySelectorAll('.graella')];
+    return { taules: taules.length, cap: taules.every(t => t.scrollWidth <= ample + 1),
+             totals: document.querySelectorAll('.graella th').length &&
+                     [...document.querySelectorAll('.graella thead th')].filter(th => th.textContent === 'Total').length };
+  });
+  comprova('30 preguntes: la graella va en dos blocs de 15', graella.taules === 2, graella.taules);
+  comprova('30 preguntes: cap bloc de la graella surt de l\'amplada del full', graella.cap);
+  comprova('30 preguntes: «Total» surt una sola vegada, a l\'últim bloc', graella.totals === 1, graella.totals);
+  await pg.close();
+
+  console.log('Mòbil: comptador de pàgines');
+  /* Les preguntes s'afegeixen amb el full amagat (pestanya «Continguts»):
+     en tornar al full, el comptador ha de tornar a mesurar. */
+  const pm = await nav.newPage({ viewport: { width: 390, height: 844 } });
+  await pm.goto(URL_EINA);
+  await pm.waitForTimeout(400);
+  await pm.click('[data-mobil="curriculum"]');
+  await pm.click('[data-curs="3eso"]');
+  await pm.click('[data-mobil="full"]');
+  await pm.waitForTimeout(300);
+  const pagMobil = await pm.textContent('#pagines');
+  comprova('mòbil: després de marcar tot 3r, el comptador no diu «1 pàgina»',
+    !/\b1 pàgina/.test(pagMobil), pagMobil);
+  await pm.close();
 
   comprova('cap error de JavaScript', !errors.length, errors.slice(0, 3).join(' | '));
   await nav.close();

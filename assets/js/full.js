@@ -33,9 +33,23 @@
     }).join('');
   }
 
+  /* Text UTF-8 <-> base64, sense `escape()`/`unescape()` (obsolets). El
+     descodificador és estricte: un base64 que no sigui UTF-8 vàlid llança,
+     com feia `decodeURIComponent`, i qui el crida ja ho tracta. */
+  function aBase64(text) {
+    var bytes = new TextEncoder().encode(text), s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function deBase64(b64) {
+    var s = atob(b64), bytes = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+
   function solucio(item) {
     try {
-      var s = JSON.parse(decodeURIComponent(escape(atob(item.sol))));
+      var s = JSON.parse(deBase64(item.sol));
       return { r: textMates(s.r), p: (s.p || []).map(textMates) };
     }
     catch (e) { return { r: '(no disponible)', p: [] }; }
@@ -169,12 +183,19 @@
    * ÉS el dibuix. Els declara el generador; per als ítems de `repas` els
    * dedueix el compilador.
    */
+  /** La figura d'un ítem, si s'ha d'imprimir: amb l'opció de figures o si
+      l'enunciat no s'entén sense ella (`figuraCal`). */
+  function figuraDe(it, cfg) {
+    return it.figura && (cfg.figures || it.figuraCal)
+      ? '<div class="figura-cont">' + it.figura + '</div>' : '';
+  }
+
+  var lletra = function (k) { return glob.Composa.lletra(k); };
+
   function cosItem(it, cfg) {
     return (it.cap && (cfg.encapcalaments || it.capCal)
               ? '<span class="encap">' + textMates(it.cap) + '</span>' : '') +
-           textMates(it.enunciat) +
-           (it.figura && (cfg.figures || it.figuraCal)
-              ? '<div class="figura-cont">' + it.figura + '</div>' : '');
+           textMates(it.enunciat) + figuraDe(it, cfg);
   }
 
   /**
@@ -272,10 +293,8 @@
         var q = p[i], it = banc[q.itemId];
         h += '<div class="apartat">' +
                '<div class="pregunta-cap">' +
-                 '<span class="apartat-lletra">' + 'abcdefghijklmnopqrstuvwxyz'.charAt(k) + ')</span>' +
-                 '<div class="pregunta-cos">' + textMates(it.enunciat) +
-                   (it.figura && (cfg.figures || it.figuraCal)
-                     ? '<div class="figura-cont">' + it.figura + '</div>' : '') +
+                 '<span class="apartat-lletra">' + lletra(k) + ')</span>' +
+                 '<div class="pregunta-cos">' + textMates(it.enunciat) + figuraDe(it, cfg) +
                  '</div>' +
                  punts(q.punts) +
                '</div>' +
@@ -345,10 +364,7 @@
         g.some(function (i) { return banc[p[i].itemId].capCal; });
       g.forEach(function (i, k) {
         var it = banc[p[i].itemId];
-        var apartat = numero('abcdefghijklmnopqrstuvwxyz'.charAt(k) + ')',
-          textMates(it.enunciat) +
-          (it.figura && (cfg.figures || it.figuraCal)
-            ? '<div class="figura-cont">' + it.figura + '</div>' : ''));
+        var apartat = numero(lletra(k) + ')', textMates(it.enunciat) + figuraDe(it, cfg));
         h += taula(i, k
           ? apartat
           : numero((n + 1) + '.', (ambCap ? '<div class="clau-consigna">' +
@@ -359,20 +375,28 @@
     /* Graella de correcció: una fila per posar la puntuació de cada
        pregunta mentre es corregeix, sense haver de buscar-la a la taula.
        Sempre en una pàgina nova (`break-before`, a imprimir.css): així es
-       pot tenir al costat de les solucions mentre es corregeix. */
-    h += '<h2 class="graella-tit">Graella de correcció</h2>' +
-         '<table class="graella"><thead><tr><th>Pregunta</th>';
-    p.forEach(function (_, i) { h += '<th>' + etiquetaDe(estat, i) + '</th>'; });
-    h += '<th>Total</th></tr></thead><tbody><tr><th>Sobre</th>';
-    p.forEach(function (q) { h += '<td>' + num(q.punts) + '</td>'; });
-    h += '<td>' + num(p.reduce(function (a, q) { return a + q.punts; }, 0)) +
-         '</td></tr><tr><th>Obté</th>';
-    p.forEach(function () { h += '<td class="buida"></td>'; });
-    h += '<td class="buida"></td></tr></tbody></table>';
+       pot tenir al costat de les solucions mentre es corregeix. Va en blocs
+       de PER_BLOC preguntes perquè l'amplada d'A4 no en admet més: el
+       «Total» només surt a l'últim bloc. */
+    var PER_BLOC = 15;
+    h += '<h2 class="graella-tit">Graella de correcció</h2>';
+    for (var ini = 0; ini < p.length; ini += PER_BLOC) {
+      var fi = Math.min(ini + PER_BLOC, p.length), ultim = fi === p.length;
+      var bloc = p.slice(ini, fi);
+      h += '<table class="graella"><thead><tr><th>Pregunta</th>';
+      bloc.forEach(function (_, k) { h += '<th>' + etiquetaDe(estat, ini + k) + '</th>'; });
+      h += (ultim ? '<th>Total</th>' : '') + '</tr></thead><tbody><tr><th>Sobre</th>';
+      bloc.forEach(function (q) { h += '<td>' + num(q.punts) + '</td>'; });
+      if (ultim) h += '<td>' + num(p.reduce(function (a, q) { return a + q.punts; }, 0)) + '</td>';
+      h += '</tr><tr><th>Obté</th>';
+      bloc.forEach(function () { h += '<td class="buida"></td>'; });
+      h += (ultim ? '<td class="buida"></td>' : '') + '</tr></tbody></table>';
+    }
 
     return h;
   }
 
   glob.Full = { prova: prova, clau: clau, solucio: solucio,
+                aBase64: aBase64, deBase64: deBase64,
                 esc: esc, num: num, textMates: textMates, ICONA: ICONA };
 })(window);

@@ -30,15 +30,30 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 ## Aquest repositori
 
-**Prova de recuperació — Matemàtiques 1r, 2n, 3r i 4t d'ESO (Aplicades i Acadèmiques).** Llegeix primer:
+**Prova de recuperació — Matemàtiques 1r, 2n, 3r i 4t d'ESO (4t: Matemàtiques A i B).** Llegeix primer:
 
 - [`README.md`](README.md)
 
 Proves (des de l'arrel del repositori):
 
 ```
+npx eslint                          # defects only (eslint.config.mjs); CI uses eslint@9
 node tools/tests.js
 node tools/genera.js --comprova
 python3 tools/prova_compilacio.py   # necessita LaTeX
-node tools/prova.js   # necessita Playwright
+node tools/prova.js                 # necessita Playwright
 ```
+
+## Technical invariants (for a cold-start agent)
+
+Static single-page tool, no build step, no server. Break none of these:
+
+1. **Double-click must work.** `index.html` is opened from `file://`. No ES modules, no `fetch()`, no bundler: every JS file is an IIFE that hangs one global on `window` (`MAPA`, `BANC`, `Atzar`, `GENERADORS`, `Composa`, `Full`). Load order is fixed in `index.html`: katex → `mapa.js` → `banc.js` → `atzar.js` → `generadors.js` → `composa.js` → `full.js` → `app.js`.
+2. **Generated files are never edited by hand.** `assets/js/banc.js` and `assets/js/mapa.js` are written by `tools/compila.py`. Source of truth: `tools/mapa_curricular.py` (curriculum map, course titles, hours) and `assets/js/generadors.js` (own material). After touching either, run `python3 tools/compila.py --nomes-propis` (needs no sibling repos); a full compile needs `--repas ../repas-main --llibre ../llibre-main`.
+3. **Compilation is deterministic** and `banc.js` must match `generadors.js`: `tools/prova_compilacio.py` fails otherwise. Never change the sequence of RNG calls inside an existing generator (`r.entre`, `r.tria`, …), even an unused one: it would change every compiled variant and every saved link that points to it.
+4. **Difficulty level is measured in one place**: `calcula_nivell` in `tools/compila.py` (golden cases in `tools/tests.js`). Generators declare `nivell`, and the compiler checks it.
+5. **Old URLs must keep opening.** The state lives in `location.hash` (base64 JSON, keys `q7`, `l`, `cp`, …). Readers validate every field and use prototype-less objects; add keys, never repurpose or remove them. Course ids `4eso-apl` / `4eso-aca` stay even though the UI says Matemàtiques A / B.
+6. **No personal data of students** in the repo or in anything persisted (`localStorage` defaults exclude name, group, date).
+7. **User-facing text is Catalan**; all text a teacher types is escaped (`esc()`) before it reaches `innerHTML`.
+
+File map: `app.js` controller and state (rail, question list, sheet events, URL) · `composa.js` pure composition and scoring (no DOM) · `full.js` pure HTML of the test and the answer key · `generadors.js` 138 parametric generators (`reg({id, sabers, nivell, cap, fn})`) · `atzar.js` seeded RNG · `assets/css/eina.css` screen + paper, `imprimir.css` print only.

@@ -95,7 +95,7 @@
    * Terra d'un quart de punt per pregunta: amb 30 preguntes i 5 punts el
    * repartiment cru deixava deu preguntes a "0 p" impreses al full.
    */
-  function puntua(pesos, total) {
+  function puntua(pesos, total, prioritat) {
     if (typeof pesos === 'number') {
       pesos = new Array(pesos);
       for (var k = 0; k < pesos.length; k++) pesos[k] = 1;
@@ -113,7 +113,14 @@
 
     var ordre = exactes
       .map(function (v, i) { return { i: i, r: v - Math.floor(v) }; })
-      .sort(function (a, b) { return b.r - a.r || a.i - b.i; });
+      .sort(function (a, b) {
+        /* Els quarts que sobren, primer a qui hi té més dret (residu) i, a
+           igual residu, a la de més nivell i, després, a la de més avall.
+           Abans s'empatava per posició: amb l'ordre de fàcil a difícil,
+           «Igual» donava 1 p a les quatre més fàciles i 0,75 a les altres. */
+        var pa = prioritat ? prioritat[a.i] || 0 : 0, pb = prioritat ? prioritat[b.i] || 0 : 0;
+        return b.r - a.r || pb - pa || b.i - a.i;
+      });
 
     /* `falten` pot ser negatiu si el terra d'un quart s'ha menjat el total.
        El bucle va per voltes i no per quarts: la versió anterior feia
@@ -154,7 +161,11 @@
       return 1;
     });
 
-    var repartits = lliures.length ? puntua(pesos, resta) : [];
+    var nivells = lliures.map(function (i) {
+      var it = banc[preguntes[i].itemId];
+      return it ? it.nivell || 1 : 1;
+    });
+    var repartits = lliures.length ? puntua(pesos, resta, nivells) : [];
     preguntes.forEach(function (q) { if (q.fix != null) q.punts = q.fix; });
     lliures.forEach(function (i, k) { preguntes[i].punts = repartits[k]; });
 
@@ -300,10 +311,10 @@
       if (continua) grups[grups.length - 1].push(i);
       else grups.push([i]);
     });
-    var lletres = 'abcdefghijklmnopqrstuvwxyz', etiquetes = [];
+    var etiquetes = [];
     grups.forEach(function (g, n) {
       g.forEach(function (i, k) {
-        etiquetes[i] = String(n + 1) + (g.length > 1 ? (lletres[k] || '.' + (k + 1)) : '');
+        etiquetes[i] = String(n + 1) + (g.length > 1 ? lletra(k) : '');
       });
     });
     return { grups: grups, etiquetes: etiquetes };
@@ -338,7 +349,14 @@
     }, 0);
   }
 
+  /** Lletra de l'apartat k (0 -> a); passat la z, «.27», «.28»… */
+  function lletra(k) {
+    var l = 'abcdefghijklmnopqrstuvwxyz'.charAt(k);
+    return l || '.' + (k + 1);
+  }
+
   glob.Composa = {
+    lletra: lletra,
     composa: composa,
     agrupa: agrupa,
     minuts: minuts,

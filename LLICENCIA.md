@@ -15,6 +15,8 @@ Material desenvolupat per **David Arso Civil** per al Departament de Matemàtiqu
 
 **Contingut pedagògic** vol dir textos, exercicis, enunciats, solucions, imatges, fitxes i PDF. **Codi** vol dir els fitxers `.js`, `.py`, `.css`, les plantilles HTML i les eines de construcció.
 
+Un fitxer `.js` pot portar contingut: `assets/js/banc.js` i `assets/js/mapa.js` (preguntes, solucions i mapa curricular compilats) són **contingut pedagògic**, i a `assets/js/generadors.js` els enunciats, les consignes, les solucions i els problemes que hi ha escrits són **contingut pedagògic**, mentre que la lògica que els genera és **codi**.
+
 ## Què vol dir a la pràctica
 
 L'INS Miquel Tarradell pot fer servir, modificar i publicar aquest material de manera indefinida, sense demanar permís i sense dependre de la disponibilitat de l'autor.

@@ -159,7 +159,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .plega[aria-expanded=false] .fletxa{transform:rotate(-90deg)}
 .curs-cap strong{flex:1;font-size:.88rem;font-weight:650}
-.curs-cap .compte{font-size:.76rem;color:var(--apagat);font-variant-numeric:tabular-nums}
+.curs-cap .compte{white-space:nowrap;font-size:.76rem;color:var(--apagat);font-variant-numeric:tabular-nums}
 
 .sentit{padding:.15rem 0 .5rem}
 .sentit-tit{
@@ -171,7 +171,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* «tots» / «cap» d'un sentit: text, no botó. */
 .enllac{
   border:0;background:none;padding:.1rem .3rem;border-radius:4px;cursor:pointer;
-  font-size:.72rem;font-weight:500;color:var(--apagat);
+  font-size:.76rem;font-weight:600;color:var(--blau);
+  text-decoration:underline;text-underline-offset:2px;
 }
 .enllac:hover{color:var(--blau);background:var(--blau-suau)}
 
@@ -509,16 +510,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pregunta{position:relative;padding-left:15mm;margin-left:-15mm}
 .pregunta-eines{
   position:absolute;left:0;top:0;
-  /* Dues columnes: en una sola fila vertical, set botons feien 38 mm i
-     envaïen la pregunta de sota quan l'espai de resposta era petit. */
-  /* 15 px entre icones: més juntes semblaven una sola peça. */
+  /* Una columna d'icones al marge, a 15 px: més juntes semblaven una sola
+     peça. */
   display:grid;grid-template-columns:22px;gap:15px;
   align-content:start;
   /* Visibles sempre, encara que apagades: amagar-les fins al `hover` és el
      que feia que la funció més útil de l'eina fos la que no es trobava. Al
      marge esquerre no molesten la lectura del full. */
   opacity:.85;transition:opacity .12s;
-  /* Amb l'espai de resposta a 0 la barra fa 74 px i la pregunta 21: la
+  /* Amb l'espai de resposta a 0 la barra és més alta que la pregunta: la
      barra sobresurt per sota i se superposa a la de la pregunta següent.
      Un element amb `opacity:0` SEGUEIX rebent clics, i com que la de sota
      va després al document, es menjava els clics d'Amunt, Avall i Treu-la.
@@ -600,10 +600,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Els passos, a), b), c)… */
 .clau-passos{margin:0;padding:0;list-style:none;counter-reset:pas;color:#222}
 .clau-passos li{margin-bottom:.5mm;padding-left:5mm;text-indent:-5mm}
-.clau-passos li::before{counter-increment:pas;content:counter(pas,lower-alpha) ") ";font-weight:600}
+.clau-passos li::before{counter-increment:pas;content:counter(pas) ". ";font-weight:600}
 .clau-resposta{font-weight:700}
 
-.graella{width:100%;border-collapse:collapse;font-size:12pt;margin-top:4mm}
+.graella{width:100%;border-collapse:collapse;font-size:12pt;margin-top:4mm;table-layout:fixed}
+.graella th:first-child{width:22mm}
 .graella th,.graella td{border:.5px solid #888;padding:1.6mm 1mm;text-align:center}
 .graella th{background:#F2F2F2;font-weight:650}
 .graella td.buida{height:9mm}
@@ -653,3 +654,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* KaTeX compon a 1,21 em per defecte: dins del Times de 12 pt, els nombres
+   d'un enunciat sortien un 21 % més grans que el text que els envolta. */
+.full .katex{font-size:1.05em}

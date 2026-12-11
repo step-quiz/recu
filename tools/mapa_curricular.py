@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Mapa curricular de 1r, 2n i 3r d'ESO -> fonts de material.
+Mapa curricular de 1r a 4t d'ESO (4t: Matemàtiques A i B) -> fonts de material.
 
 Font de veritat de l'estructura: "Repartiment de continguts ESO 2025-26"
 (Departament de Matemàtiques). Els títols dels sentits i dels sabers, i les
@@ -13,8 +13,9 @@ Cada saber declara d'on surten les preguntes:
     llibre: [(curs, unitat, [activitats] | None)]
     bogdan: [nom-de-fitxer-sense-extensio]
 
-'repas' alimenta l'examen. 'llibre' i 'bogdan' alimenten el pla de repàs
-que s'imprimeix a part; no generen preguntes.
+'repas' alimenta l'examen. 'llibre' i 'bogdan' són referències per al
+professor (unitats i activitats d'on surt cada saber): no generen preguntes
+i l'eina ja no les mostra.
 """
 
 SENTITS = {
@@ -530,8 +531,8 @@ CURSOS = [
     dict(id="1eso", titol="1r d'ESO", hores=90, sabers=SABERS_1ESO),
     dict(id="2eso", titol="2n d'ESO", hores=90, sabers=SABERS_2ESO),
     dict(id="3eso", titol="3r d'ESO", hores=90, sabers=SABERS_3ESO),
-    dict(id="4eso-apl", titol="4t d'ESO · Aplicades", hores=120, sabers=SABERS_4ESO_APL),
-    dict(id="4eso-aca", titol="4t d'ESO · Acadèmiques", hores=120, sabers=SABERS_4ESO_ACA),
+    dict(id="4eso-apl", titol="4t d'ESO · Matemàtiques A", hores=120, sabers=SABERS_4ESO_APL),
+    dict(id="4eso-aca", titol="4t d'ESO · Matemàtiques B", hores=120, sabers=SABERS_4ESO_ACA),
 ]
 
 # ---------------------------------------------------------------------------

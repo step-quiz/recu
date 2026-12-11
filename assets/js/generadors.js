@@ -176,7 +176,7 @@
    *   figuraCal  la pregunta ÉS el dibuix. Apagar «Inclou les figures»
    *              deixaria un enunciat que no es pot respondre.
    *
-   * Ho declara el generador, que és qui ho sap. Per als 592 ítems de
+   * Ho declara el generador, que és qui ho sap. Per als ítems de
    * `repas`, que no tenen generador, ho segueix deduint `compila.py`.
    */
   function reg(o) {
@@ -1342,15 +1342,8 @@
   /* ------------------------------------------------- notació científica (3r) */
   var SCI = ['3eso-num-cientifica'];
 
-  /** Grups de tres xifres amb espai fi: 45\,000\,000. Només la part entera. */
-  function milers(s) {
-    var o = '';
-    for (var i = 0; i < s.length; i++) {
-      if (i > 0 && (s.length - i) % 3 === 0) o += '\\,';
-      o += s.charAt(i);
-    }
-    return o;
-  }
+  /* Els milers de la notació científica fan servir `milers()` (més avall):
+     a partir de cinc xifres, grups de tres amb espai fi. */
 
   function zeros(n) { return new Array(n + 1).join('0'); }
 
@@ -1423,7 +1416,9 @@
     id: 'sci-ajusta', capCal: true, sabers: SCI, nivell: 1,
     cap: 'Aquest nombre no està ben escrit en notació científica. Escriu-lo correctament.',
     fn: function (r) {
-      var d = xifresSci(r), m = r.entre(2, 6), e = r.entre(-6, 6), mal, bo, pas;
+      var d = xifresSci(r);
+      r.entre(2, 6);   // no es fa servir, però treure-la canviaria totes les variants ja desades
+      var e = r.entre(-6, 6), mal, bo, pas;
       // mantissa sencera de dues xifres (10 a 99) o decimal menor que 1
       if (r.enter(2) === 0) {
         mal = d + ' \\cdot ' + potDeu(e);
@@ -1497,7 +1492,8 @@
     return b === 1 ? String(a) : '\\dfrac{' + a + '}{' + b + '}';
   }
 
-  /** Milers amb espai fi: 1000 -> 1\,000. */
+  /** Milers amb espai fi a partir de cinc xifres: 45000 -> 45\,000; 4500
+      queda igual, com vol la norma per als nombres de quatre xifres. */
   function milers(n) {
     var s = String(n);
     return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, '\\,') : s;

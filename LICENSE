@@ -7,7 +7,10 @@ CONTINGUT PEDAGÒGIC — CC BY-NC-SA 4.0
 ═══════════════════════════════════════════════════════════════════════
 
 S'hi inclou tot el material didàctic: textos, exercicis, enunciats,
-solucions, imatges, fitxes i documents PDF.
+solucions, imatges, fitxes i documents PDF. També quan és dins d'un
+fitxer .js: assets/js/banc.js i assets/js/mapa.js sencers, i els
+enunciats, consignes, solucions i problemes escrits a
+assets/js/generadors.js.
 
 Es pot compartir i adaptar, també per a usos no comercials, sempre que
 se n'atribueixi l'autoria i que el material derivat es publiqui amb
@@ -24,7 +27,7 @@ CODI — MIT
 ═══════════════════════════════════════════════════════════════════════
 
 S'hi inclou el codi font: fitxers .js, .py, .css, plantilles HTML i
-eines de construcció.
+eines de construcció, excepte el contingut pedagògic descrit a dalt.
 
 MIT License
 

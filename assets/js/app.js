@@ -26,7 +26,7 @@
   /* --------------------------------------------------- material propi
      Els ítems que venen de `generadors.js` porten `gen` i `llavor`, i això
      vol dir que se'n pot demanar una altra variant sense sortir del tipus
-     de pregunta: uns altres nombres, la mateixa cosa avaluada. Els 592 del
+     de pregunta: uns altres nombres, la mateixa cosa avaluada. Els ítems del
      banc de `repas` són text fix i només es poden intercanviar. */
   var GEN = window.GENERADORS ||
     { llista: [], perId: {}, crea: function () { return null; } };
@@ -58,8 +58,7 @@
       ap: '', dif: 1, nivell: g.nivell, passos: g.passos.length,
       cap: g.cap, capCal: g.capCal, figuraCal: g.figuraCal,
       enunciat: g.enunciat, figura: g.figura, nota: '',
-      sol: btoa(unescape(encodeURIComponent(JSON.stringify(
-        { r: g.resposta, p: g.passos })))),
+      sol: window.Full.aBase64(JSON.stringify({ r: g.resposta, p: g.passos })),
       sabers: g.sabers.slice(), gen: gen, llavor: llavor
     };
     return banc[id];
@@ -257,6 +256,17 @@
     if (estat.preguntes.length && Math.abs(suma - estat.spec.punts) > 0.001) {
       estat.desquadrat = { suma: suma, fixats: fixats, minim: minim };
     }
+
+    /* «Igual» amb un total que no es reparteix exacte en quarts: es diu
+       quantes preguntes valen cada cosa, perquè no sembli un error. */
+    estat.desigual = null;
+    if (estat.spec.criteriPunts === 'igual') {
+      var compte = {};
+      estat.preguntes.forEach(function (q) {
+        if (q.fix == null) compte[q.punts] = (compte[q.punts] || 0) + 1;
+      });
+      if (Object.keys(compte).length > 1) estat.desigual = compte;
+    }
   }
 
   /**
@@ -331,9 +341,9 @@
   }
 
   /**
-   * Quins dels tres nivells pot donar un contingut. Només 27 dels 50 en
-   * tenen els tres: sense això, el professor triaria un nivell i no
-   * passaria res, sense saber per què.
+   * Quins dels tres nivells pot donar un contingut. No tots en tenen els
+   * tres: sense això, el professor triaria un nivell i no passaria res,
+   * sense saber per què.
    */
   var nivellsCache = {};
   function nivellsDisponibles(saberId) {
@@ -488,8 +498,8 @@
    */
   function recomposa() {
     // L'ordre de les voltes es fixa amb el codi de la tria: si el codi
-    // canvia, l'ordre també, o «Altres preguntes» oferiria sempre la
-    // mateixa seqüència en clicar les fletxes.
+    // canvia, l'ordre també, o Ctrl+G oferiria sempre la mateixa
+    // seqüència en clicar les fletxes.
     voltes = buit();
     var conserva = estat.preguntes.filter(function (q) {
       return estat.fixades[q.itemId] || estat.propies[q.itemId];
@@ -845,10 +855,10 @@
       // navegador es menjava "<x<7" com si fos una etiqueta.
       enunciat: esc(enunciat).replace(/\n/g, '<br>'),
       figura: null, nota: '',
-      sol: btoa(unescape(encodeURIComponent(JSON.stringify({
+      sol: window.Full.aBase64(JSON.stringify({
         r: esc(solucio || '').replace(/\n/g, '<br>') || '(sense solució introduïda)',
         p: []
-      })))),
+      })),
       sabers: []
     };
     estat.propies[id] = { enunciat: enunciat, solucio: solucio || '' };
@@ -1057,7 +1067,7 @@
    * barreja del control de dalt; 1, 2 i 3 la claven a aquell nivell, que és
    * el que permet fer una prova de mínims amb un parell de preguntes més
    * exigents. Els nivells que aquell contingut no té surten desactivats:
-   * només 27 dels 50 continguts en tenen els tres, i sense això triaries un
+   * no tots els continguts en tenen els tres, i sense això triaries un
    * nivell i no passaria res.
    */
   function selectorNivell(i, q, it, saber) {
@@ -1128,6 +1138,22 @@
           : 'cada pregunta val 0,25 com a mínim, i ' + estat.preguntes.length +
             ' preguntes no poden sumar menys de ' + n(d.minim) + '.') +
         '</p>';
+    }
+    /* Massa llarga per a la durada: es diu quantes preguntes hi caben, en
+       comptes de deixar-ho només al color del rellotge. */
+    var minuts = window.Composa.minuts(estat.preguntes, banc), durada = estat.spec.durada;
+    if (estat.preguntes.length && minuts > durada) {
+      var caben = Math.max(1, Math.floor(estat.preguntes.length * durada / minuts));
+      av += '<p class="avis">La prova fa \u2248 ' + minuts + ' min i en tens ' + durada +
+        ': hi caben unes ' + caben + ' preguntes. Treu-ne o puja la durada.</p>';
+    }
+    if (estat.desigual) {
+      var valors = Object.keys(estat.desigual).map(Number).sort(function (a, b) { return b - a; });
+      av += '<p class="avis">' + n(estat.spec.punts) + ' punts no es reparteixen igual en quarts: ' +
+        valors.map(function (v) {
+          var k = estat.desigual[v];
+          return k + (k === 1 ? ' val ' : ' valen ') + n(v) + ' p';
+        }).join(' i ') + ' (les de més nivell, les més altes).</p>';
     }
     estat.avisos.forEach(function (a) { av += '<p class="avis">' + esc(a) + '</p>'; });
     $('#avisos').innerHTML = av;
@@ -1407,7 +1433,7 @@
       });
       d.fx = Object.keys(estat.fixades);
       history.replaceState(null, '',
-        '#' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))));
+        '#' + window.Full.aBase64(JSON.stringify(d)));
     } catch (e) { /* si el navegador no ho permet, l'eina segueix igual */ }
   }
 
@@ -1429,7 +1455,7 @@
     if (!location.hash || location.hash.length < 3) return false;
     var d;
     try {
-      d = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+      d = JSON.parse(window.Full.deBase64(location.hash.slice(1)));
     } catch (e) { return false; }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return false;
 
@@ -1524,7 +1550,8 @@
        el que hi ha de debò encara que la barra estigui al topall. */
     var n = $('#nombre');
     n.value = Math.max(+n.min, Math.min(+n.max, estat.spec.nombre));
-    $('#nombre-valor').textContent = estat.spec.nombre;
+    // Sense cap contingut marcat no hi ha prova: el marcador diu 0, no 10.
+    $('#nombre-valor').textContent = estat.sabers.length ? estat.spec.nombre : 0;
     $('#punts').value = estat.spec.punts;
     $('#espai').value = estat.cfg.espai;
     $('#espai-valor').textContent = estat.cfg.espai + ' mm';
@@ -1837,8 +1864,11 @@
         document.querySelectorAll('[data-mobil]').forEach(function (x) {
           x.setAttribute('aria-selected', x === b);
         });
-        // Amagat, el full no té amplada on ajustar-se: es fa en tornar-hi.
+        /* Amagat, el full no té amplada on ajustar-se ni alçada on comptar
+           pàgines: totes dues coses es fan en tornar-hi. Abans només es
+           refeia el zoom i el botó deia «≈ 1 pàgina» per a una prova de 4. */
         aplicaZoom();
+        comptaPagines();
       });
     });
 
