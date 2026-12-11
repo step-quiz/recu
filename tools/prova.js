@@ -156,12 +156,12 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
       preguntes: document.querySelectorAll('.pregunta:not(.pregunta-grup), .apartat').length,
       subtitol: (document.querySelector('.doc-cap .subtitol') || {}).textContent
     }));
-    comprova('«Tot el curs» de 4t Aplicades desplega els seus 12 continguts',
-      q4.sabers === 12 && q4.preguntes === 12, JSON.stringify(q4));
+    comprova('«Tot el curs» de 4t (A) desplega els seus 13 continguts',
+      q4.sabers === 13 && q4.preguntes === 13, JSON.stringify(q4));
     comprova('el subtítol diu «4t d\'ESO · Matemàtiques A»',
       q4.subtitol === 'Continguts de 4t d\'ESO · Matemàtiques A', q4.subtitol);
     await pq.close();
-    /* 4t Acadèmiques: mateix mecanisme, 14 continguts. */
+    /* 4t (B): mateix mecanisme, 15 continguts. */
     const pb = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
     await pb.goto(URL_EINA);
     await pb.waitForTimeout(500);
@@ -173,8 +173,8 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
       preguntes: document.querySelectorAll('.pregunta:not(.pregunta-grup), .apartat').length,
       subtitol: (document.querySelector('.doc-cap .subtitol') || {}).textContent
     }));
-    comprova('«Tot el curs» de 4t Acadèmiques desplega els seus 14 continguts',
-      q5.sabers === 14 && q5.preguntes === 14 && q5.apl === 0, JSON.stringify(q5));
+    comprova('«Tot el curs» de 4t (B) desplega els seus 15 continguts',
+      q5.sabers === 15 && q5.preguntes === 15 && q5.apl === 0, JSON.stringify(q5));
     comprova('el subtítol diu «4t d\'ESO · Matemàtiques B»',
       q5.subtitol === 'Continguts de 4t d\'ESO · Matemàtiques B', q5.subtitol);
     await pb.close();
@@ -617,6 +617,58 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
   comprova('mòbil: després de marcar tot 3r, el comptador no diu «1 pàgina»',
     !/\b1 pàgina/.test(pagMobil), pagMobil);
   await pm.close();
+
+  console.log('Desfés i Refés');
+  /* Canviar el nivell general refà la prova: ha de sortir l'avís amb
+     «Desfés», i desfer ha de tornar exactament les preguntes d'abans. */
+  const pd = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
+  pd.on('pageerror', e => errors.push(e.message));
+  await pd.goto(URL_EINA);
+  await pd.waitForTimeout(400);
+  const ids = () => pd.evaluate(() => JSON.parse(window.Full.deBase64(location.hash.slice(1))).q7.map(x => x[0]).join(','));
+  comprova('amb la prova buida, Desfés està desactivat', await pd.isDisabled('#desfes'));
+  await pd.click('[data-curs="2eso"]');
+  await pd.waitForTimeout(300);
+  const idsAbans = await ids();
+  await pd.click('[data-perfil="exigent"]');
+  await pd.waitForTimeout(300);
+  const idsDespres = await ids();
+  comprova('canviar el nivell general avisa amb «Desfés»', await pd.isVisible('#avis-canvi'),
+    await pd.textContent('#avis-canvi-text'));
+  await pd.click('#avis-canvi-desfes');
+  await pd.waitForTimeout(300);
+  comprova('Desfés torna les preguntes d\'abans', (await ids()) === idsAbans);
+  comprova('Desfés torna el nivell d\'abans',
+    await pd.getAttribute('[data-perfil="minims"]', 'aria-pressed') === 'true');
+  await pd.keyboard.press('Control+Shift+Z');
+  await pd.waitForTimeout(300);
+  comprova('Ctrl+Maj+Z refà el canvi', (await ids()) === idsDespres);
+  await pd.keyboard.press('Control+Z');
+  await pd.keyboard.press('Control+Z');
+  await pd.waitForTimeout(300);
+  comprova('desfer fins al principi deixa la prova buida i Desfés desactivat',
+    !(await pd.evaluate(() => document.querySelectorAll('#full .pregunta').length)) && await pd.isDisabled('#desfes'));
+  await pd.close();
+
+  console.log('Enllaç d\'una altra versió del banc');
+  const pv = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
+  pv.on('pageerror', e => errors.push(e.message));
+  const vell = Buffer.from(JSON.stringify({
+    s: ['2eso-alg-equacions'], bv: 'versio-antiga',
+    q7: [['p-equ-dos-passos-0', '2eso-alg-equacions'], ['f99-999z', '2eso-alg-equacions']]
+  }), 'utf8').toString('base64');
+  await pv.goto(URL_EINA + '#' + vell);
+  await pv.waitForTimeout(400);
+  const avisVell = await pv.textContent('#avisos');
+  comprova('un enllaç d\'una altra versió del banc ho avisa', /altra versió del banc/.test(avisVell), avisVell);
+  comprova('una pregunta que ja no existeix es diu, no desapareix en silenci', /1 pregunta de l'enllaç ja no existeix/.test(avisVell), avisVell);
+  /* L'adreça vella no es reescriu en obrir-la; només quan es toca la prova,
+     i llavors ja porta l'empremta del banc actual. */
+  await pv.evaluate(() => { const d = document.querySelector('#durada'); d.value = 60; d.dispatchEvent(new Event('change')); });
+  await pv.waitForTimeout(200);
+  comprova('en tocar la prova, l\'adreça porta l\'empremta del banc actual',
+    await pv.evaluate(() => JSON.parse(window.Full.deBase64(location.hash.slice(1))).bv === window.BANC.versio));
+  await pv.close();
 
   comprova('cap error de JavaScript', !errors.length, errors.slice(0, 3).join(' | '));
   await nav.close();

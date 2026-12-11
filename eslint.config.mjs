@@ -2,7 +2,7 @@
 // declarades, codi mort), no per imposar estil. L'executa tests.yml.
 export default [
   {
-    ignores: ["assets/lib/**", "assets/js/banc.js", "assets/js/mapa.js", "_uploads/**"]
+    ignores: ["assets/lib/**", "assets/js/banc.js", "assets/js/mapa.js", "_uploads/**", "tools/repas/**", "node_modules/**"]
   },
   {
     files: ["**/*.js"],

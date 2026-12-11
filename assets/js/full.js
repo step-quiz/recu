@@ -165,7 +165,7 @@
          exercici (f1-24a → f1-24b). Cal consigna, que és el que uneix els
          apartats; ho decideix `cfg.potApartat`, a app.js. */
       b('seguent', ICONA.seguent, 'Una altra pregunta d\'aquest contingut', !saber) +
-      (it && it.gen
+      ((cfg.teDau ? cfg.teDau(it) : it && it.gen)
         ? b('nombres', ICONA.nombres, 'Uns altres nombres, la mateixa pregunta') : '') +
       (cfg.potApartat && cfg.potApartat(i)
         ? b('apartat', ICONA.apartat, 'Un apartat més: ' + (it.gen

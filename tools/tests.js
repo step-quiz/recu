@@ -42,15 +42,10 @@ comprova('cap saber del currículum es queda sense preguntes',
   cursos.every(c => c.sabers.every(s => s.items.length)));
 /* Cap equació amb denominadors al nivell mínim: resoldre x/5 = 3 no és de
    mínims per a qui ve de suspendre tot el curs, encara que sigui d'un pas.
-   La llista de blocs on la fracció SÍ que és el tema es llegeix de
-   `mapa_curricular.py`: amb una còpia aquí, afegir-hi un bloc allà feia
-   petar aquesta prova sense motiu. */
-const BLOCS_DE_FRACCIONS = (() => {
-  const py = require('fs').readFileSync(path.join(arrel, 'tools/mapa_curricular.py'), 'utf8');
-  const cos = py.slice(py.indexOf('BLOCS_DE_FRACCIONS = {'));
-  return (cos.slice(0, cos.indexOf('}')).match(/"([^"]+)"/g) || []).map(x => x.slice(1, -1));
-})();
-comprova('la llista de blocs de fraccions es llegeix de mapa_curricular.py',
+   La llista de blocs on la fracció SÍ que és el tema la compila
+   `compila.py` a mapa.js des de `mapa_curricular.py`: una sola font. */
+const BLOCS_DE_FRACCIONS = window.MAPA.blocsDeFraccions || [];
+comprova('la llista de blocs de fraccions arriba compilada a mapa.js',
   BLOCS_DE_FRACCIONS.includes('fraccions') && BLOCS_DE_FRACCIONS.length >= 5,
   BLOCS_DE_FRACCIONS.join());
 comprova('cap ítem de nivell 1 porta fraccions fora del seu tema',
@@ -90,15 +85,18 @@ comprova('cap enunciat es refereix a unes opcions que no s\'imprimeixen',
 comprova('4t Aplicades no porta variància ni desviació típica',
   !window.BANC.items.some(i => i.sabers.includes('4eso-apl-est-variable') &&
     /vari[àa]ncia|desviaci[óo] t[ií]pica|sigma/i.test(i.cap + ' ' + i.enunciat)));
-comprova('4t Aplicades: tots els sabers tenen una pregunta de nivell 1 i cap és buit',
+comprova('4t (A): 13 sabers (els 12 del Repartiment i les inequacions), tots amb nivell 1',
   sp['4eso-apl-lec'].items.length > 0 &&
-  cursos[3].sabers.length === 12 && cursos[3].sabers.every(s => s.perNivell[0] >= 6),
+  cursos[3].sabers.length === 13 && cursos[3].sabers.every(s => s.perNivell[0] >= 6),
   cursos[3].sabers.filter(s => s.perNivell[0] < 6).map(s => s.id).join());
 /* 4t Acadèmiques: el Repartiment sencer, amb la trigonometria, els logaritmes i la
    variància, que Aplicades no fa; i els mateixos sabers que A amb les mateixes hores. */
-comprova('4t Acadèmiques: 14 sabers, tots amb pregunta de nivell 1',
-  cursos[4].sabers.length === 14 && cursos[4].sabers.every(s => s.perNivell[0] >= 6),
+comprova('4t (B): 15 sabers (els 14 del Repartiment i les inequacions), tots amb nivell 1',
+  cursos[4].sabers.length === 15 && cursos[4].sabers.every(s => s.perNivell[0] >= 6),
   cursos[4].sabers.filter(s => s.perNivell[0] < 6).map(s => s.id).join());
+comprova('4t A i B tenen inequacions amb els tres nivells',
+  ['4eso-apl-alg-inequacions', '4eso-aca-alg-inequacions'].every(id =>
+    sp[id] && sp[id].perNivell.every(n => n > 0)));
 comprova('4t Acadèmiques té trigonometria, logaritmes, variància i combinatòria amb fórmules',
   ['4eso-aca-mes-trigonometria', '4eso-aca-num-logaritmes'].every(id => sp[id].items.length >= 20) &&
   window.BANC.items.some(i => i.sabers.includes('4eso-aca-est-variable') &&

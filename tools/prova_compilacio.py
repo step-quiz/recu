@@ -28,7 +28,7 @@ import sys
 import tempfile
 
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATS = ("banc.js", "mapa.js")
+GENERATS = ("banc.js", "mapa.js", "referencies.json")
 
 
 def compila_a(carpeta, llavor_hash):
@@ -50,11 +50,19 @@ def main():
                                     os.path.join(ARREL, "assets", "js", f), shallow=False)
                 print(f"  {'ok   ' if igual else 'FALLA'} {f} al dia (PYTHONHASHSEED={llavor})")
                 fallades += not igual
+    # El bloc de xifres del README ha de ser el que surt dels fitxers generats.
+    bloc = subprocess.run([sys.executable, os.path.join(ARREL, "tools", "compila.py"), "--xifres"],
+                          check=True, capture_output=True, text=True,
+                          env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")).stdout.strip()
+    with open(os.path.join(ARREL, "README.md"), encoding="utf-8") as f:
+        al_dia = bloc in f.read()
+    print(f"  {'ok   ' if al_dia else 'FALLA'} el bloc de xifres del README està al dia")
+    fallades += not al_dia
     if fallades:
         print("\nCal recompilar:  python3 tools/compila.py --nomes-propis\n"
               "Si després d'això segueix fallant amb una sola de les llavors, "
               "la compilació ha deixat de ser determinista.")
-    print(f"\n{4 - fallades} correctes, {fallades} fallades")
+    print(f"\n{2 * len(GENERATS) + 1 - fallades} correctes, {fallades} fallades")
     sys.exit(1 if fallades else 0)
 
 

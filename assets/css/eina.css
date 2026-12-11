@@ -658,3 +658,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* KaTeX compon a 1,21 em per defecte: dins del Times de 12 pt, els nombres
    d'un enunciat sortien un 21 % més grans que el text que els envolta. */
 .full .katex{font-size:1.05em}
+
+/* Desfés i Refés, a la barra; i l'avís breu després d'un canvi gran. */
+.btn.icona{min-width:2.2rem;padding-inline:.5rem;font-size:1.05rem;line-height:1}
+.avis-canvi{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:50;
+  display:flex;gap:.8rem;align-items:center;padding:.55rem .7rem .55rem 1rem;border-radius:10px;
+  background:var(--tinta);color:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.9rem}
+.avis-canvi[hidden]{display:none}
+@media print{.avis-canvi{display:none!important}}

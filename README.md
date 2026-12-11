@@ -11,6 +11,14 @@ Genera dos documents des d'una sola selecció de continguts:
 | **Prova** | l'alumne | enunciats numerats, punts, i espai quadriculat per respondre |
 | **Full de correcció** | el professor | una taula per pregunta, amb un espai entre taules: «Enunciat», l'enunciat copiat i numerat com a la prova, «Solució \| Passos» i, a sota, la solució (30 %) i els passos numerats 1., 2., 3.… (70 %); en una pàgina a part, la graella de puntuació |
 
+**Xifres del banc** (les escriu la compilació):
+
+<!-- xifres:inici (les escriu tools/compila.py; no les editeu a mà) -->
+- Cursos: 5 · sabers: 78 · sabers amb preguntes dels tres nivells: 50
+- Preguntes al banc: 1716 (878 de `repas`, 838 del catàleg de material propi) · generadors: 143
+- Empremta del banc (`BANC.versio`): `248ba2473d`
+<!-- xifres:fi -->
+
 ---
 
 ## Com es fa servir
@@ -149,8 +157,8 @@ d'aquell nivell— fins que la tornis a posar a «general».
 Serveix per al cas que ho va motivar: una prova de mínims amb un parell de
 preguntes més exigents, sense haver de tocar el nivell general.
 
-Els nivells que un contingut no té surten **desactivats**: només 48 dels 76
-en tenen els tres. Angles de 1r d'ESO, per exemple, té 25 preguntes i totes de
+Els nivells que un contingut no té surten **desactivats**: no tots
+en tenen els tres (vegeu les xifres del banc, a dalt). Angles de 1r d'ESO, per exemple, té 25 preguntes i totes de
 nivell 1.
 
 **Nivell de les preguntes.** No és el `dif` del banc de `repas`, que està
@@ -199,7 +207,7 @@ l'encapçalament (`capCal`: l'enunciat és una dada solta, com «$3850$») o que
 necessita la figura (`figuraCal`: la pregunta *és* el dibuix). Aquests dos
 elements es continuen imprimint encara que el professor apagui les opcions
 corresponents, perquè si no el full sortiria amb preguntes que no es poden
-respondre. Els declara el generador; per als 878 ítems de `repas` els dedueix
+respondre. Els declara el generador; per als ítems de `repas` els dedueix
 el compilador. Una comprovació de `tests.js` recorre les quatre combinacions
 dels dos interruptors i verifica que cap ítem no es quedi buit amb cap.
 
@@ -232,7 +240,7 @@ espai, els seus punts i les seves icones, i compta com una pregunta més.
 Amb les preguntes del banc de `repas`, que són text fix i no poden canviar de
 nombres, el `+` afegeix el següent apartat **del mateix exercici del banc** que
 no sigui a la prova (f1-24a → f1-24b → f1-24c…), del mateix nivell si n'hi ha.
-739 de les 878 preguntes de `repas` tenen germans així. Quan s'han acabat, el
+La gran majoria de preguntes de `repas` tenen germans així. Quan s'han acabat, el
 `+` desapareix. Tampoc no surt on no hi ha consigna, que és el que uneix els
 apartats (*Comprensió lectora*, per exemple). Amb *Agrupa apartats*
 desmarcat, les variants surten com a preguntes separades.
@@ -256,11 +264,11 @@ contingut de 1r d'ESO a una prova de 2n, la pregunta va on li toca segons el
 currículum. Amb l'ordre «Barrejat» o «De fàcil a difícil» s'afegeix al final,
 perquè allà la posició curricular no vol dir res.
 
-El dau només pot existir on la pregunta ve d'un generador. Les 878 preguntes que
+El dau només pot existir on la pregunta ve d'un generador. Les preguntes que
 venen del banc de `repas` són text ja escrit i no es poden reparametritzar; les
-808 pròpies del catàleg sí, però el pou de cada generador té un límit: sobre
-3.000 tirades, 81 dels 138 generadors donen 30 preguntes diferents o menys (molts
-trien d'una llista fixa). 60 dels setanta-sis sabers tenen material propi. Per decidir si una pregunta et va bé, l'has d'estar mirant.
+pròpies sí, però el pou de cada generador té un límit: `genera.js --comprova`
+llista els que donen menys de 20 preguntes diferents. Els generadors que trien d'una
+llista d'enunciats fixos porten `tipus: 'llista'` i no tenen dau. Per decidir si una pregunta et va bé, l'has d'estar mirant.
 
 El carril dels botons queda dins de la caixa de la pregunta (un `padding-left`
 amb un `margin-left` negatiu igual), de manera que el contingut no es mou i
@@ -314,9 +322,9 @@ Res del que hi ha aquí és nou: això és una capa d'índex sobre material que 
 tenies.
 
 ```
-El .docx del departament  →  l'estructura: 76 sabers, amb les seves hores
-repas (banc de 1029 items)→  878 preguntes, amb les seves solucions
-assets/js/generadors.js   →  808 preguntes pròpies, i infinites variants
+El .docx del departament  →  l'estructura: els sabers, amb les seves hores
+repas (banc de 1029 items)→  les preguntes de repàs, amb les seves solucions
+assets/js/generadors.js   →  el catàleg de preguntes pròpies, i més variants
 llibre (296 PDFs)         →  referències per saber (al mapa; ara no es mostren)
 Mates amb Bogdan (12 PDF) →  material d'ampliació (al mapa; ara no es mostra)
 ```
@@ -324,7 +332,7 @@ Mates amb Bogdan (12 PDF) →  material d'ampliació (al mapa; ara no es mostra)
 Les referències al llibre i a Mates amb Bogdan les feia servir el *pla de repàs*,
 que s'ha tret de l'eina. `compila.py` les continua escrivint a `mapa.js`.
 
-Són **1686 preguntes** al catàleg. Un cop compilades, l'eina no distingeix les
+Les xifres exactes són al bloc de dalt. Un cop compilades, l'eina no distingeix les
 d'un origen de les de l'altre.
 Els enunciats, les figures SVG i les resolucions són literalment els de `repas`;
 el que canvia és que aquí es fan servir com a **resposta oberta**, sense les
@@ -336,7 +344,7 @@ quatre opcions: l'alumne escriu el procés.
 estadístiques (64), Equacions de 1r grau (55), Divisibilitat (50), Fraccions
 (41), Potències (35) i Pitàgores (31).
 
-**Ara mateix no hi ha cap forat**: els 76 sabers del currículum tenen preguntes,
+**Ara mateix no hi ha cap forat**: tots els sabers del currículum tenen preguntes,
 i tots en tenen almenys una de nivell 1. Fins fa poc no era així; el que ho ha
 tancat és `assets/js/generadors.js` (vegeu més avall). Si algun dia se'n torna a
 obrir un, els sabers sense preguntes no es llisten i al peu del curs hi surt una
@@ -360,7 +368,7 @@ Circumferència i cercle, Semblança.
 
 ### El material propi: `assets/js/generadors.js`
 
-Cent trenta-vuit generadors deterministes que produeixen preguntes amb solució i
+Generadors deterministes que produeixen preguntes amb solució i
 passos, i figures SVG on calen. El criteri és el que va sortir de revisar
 proves impreses:
 
@@ -455,23 +463,31 @@ la regla de tres, l'àrea i el volum.
     assets/js/atzar.js          atzar amb llavor: exàmens reproduïbles
     assets/js/composa.js        repartiment i tria de preguntes (funció pura)
     assets/js/full.js           construcció dels dos documents imprimibles (prova i correcció)
-    assets/js/app.js            controlador: arbre, estat i render
-    assets/js/banc.js           GENERAT — els 1686 ítems amb solució
-    assets/js/mapa.js           GENERAT — currículum, cobertura i índex del llibre
+    assets/js/app-estat.js      controlador (1/6): índexs, estat, aplica(), desfés, adreça
+    assets/js/app-composicio.js controlador (2/6): triar, ajustar, ordenar, refer, apartats
+    assets/js/app-continguts.js controlador (3/6): la columna de continguts
+    assets/js/app-llista.js     controlador (4/6): la llista de preguntes del panell
+    assets/js/app-full.js       controlador (5/6): el full, pàgines, zoom, controls
+    assets/js/app.js            controlador (6/6): esdeveniments i arrencada
+    assets/js/banc.js           GENERAT — tots els ítems amb solució i l'empremta `versio`
+    assets/js/mapa.js           GENERAT — currículum, cobertura, blocs de fraccions
+    assets/js/referencies.json  GENERAT — unitats del llibre i fitxes de Bogdan (no el carrega el navegador)
     assets/lib/katex/           KaTeX en local
 
-    assets/js/generadors.js     els 138 generadors del material propi
+    assets/js/generadors.js     els generadors del material propi
 
     tools/mapa_curricular.py    el mapa saber → fonts. AQUÍ es toca el currículum
-    tools/compila.py            genera banc.js i mapa.js (necessita Node)
+    tools/compila.py            genera banc.js, mapa.js, referencies.json i les xifres del README (necessita Node)
+    tools/repas/                submòdul de git: el repositori `repas` (font del banc de repàs)
     tools/genera.js             executa els generadors: catàleg i verificacions
     tools/tests.js              proves de la lògica (node, sense dependències)
     tools/prova.js              prova amb navegador (necessita Playwright)
-    tools/prova_compilacio.py   banc.js i mapa.js al dia, compilació determinista
+    tools/prova_compilacio.py   fitxers generats i xifres del README al dia, compilació determinista
+    eslint.config.mjs           ESLint, només regles de defectes
     tools/llibre_des_de_tex.py  instantània dels títols d'un llibre d'Overleaf (4t Aplicades i Acadèmiques)
     tools/llibre/               instantànies: 4eso-apl.json, 4eso.json
 
-    .github/workflows/tests.yml         les quatre proves, a cada push i PR
+    .github/workflows/tests.yml         ESLint i les quatre proves, a cada push i PR
     .github/workflows/unzip-upload.yml  descomprimeix els ZIP de _uploads/
 
 ### Per què fitxers `.js` i no `.json`
@@ -542,7 +558,7 @@ Els títols de les unitats de `4eso-apl` surten de la instantània `tools/llibre
 al repositori `llibre`.
 
 Un detall de la interfície que això va destapar: l'id del curs ja no és el prefix de
-quatre lletres dels sabers (`4eso-apl`, no `4eso`); `app.js` ho resol amb un mapa saber → curs.
+quatre lletres dels sabers (`4eso-apl`, no `4eso`); `app-estat.js` ho resol amb un mapa saber → curs.
 
 ---
 
@@ -607,8 +623,16 @@ dict(id="2eso-alg-equacions", sentit="algebraic",
 Després es recompila:
 
 ```sh
-python3 tools/compila.py --repas ../repas-main --llibre ../llibre-main
+git submodule update --init      # només la primera vegada: porta tools/repas
+python3 tools/compila.py         # compilació completa amb el submòdul tools/repas
 ```
+
+`tools/repas` és un **submòdul de git**: un enllaç al repositori `step-quiz/repas`
+en una versió concreta, no una còpia. Per passar a la versió més nova de `repas`:
+`git submodule update --remote tools/repas`, recompilar i fer commit de tot plegat (el
+commit diu exactament amb quina versió de `repas` s'ha fet el banc). `--llibre` ja no
+cal: sense, els títols surten de les instantànies de `tools/llibre/`. També es pot
+seguir donant la ruta: `--repas ../repas-main --llibre ../llibre-main`.
 
 (Amb el `repas` actual, aquesta ordre també canvia 1r–3r; per afegir només un curs nou,
 vegeu `--afegeix-repas` a la secció de 4t.)
@@ -658,7 +682,7 @@ La compilació s'atura si el nivell que declara un generador no és el que mesur
 
 ```sh
 node tools/tests.js               # 200 comprovacions de la lògica, cap dependència
-node tools/genera.js --comprova   # els 138 generadors sobre 27 600 variants
+node tools/genera.js --comprova   # tots els generadors, 200 variants de cada un
 python3 tools/prova_compilacio.py # banc.js i mapa.js al dia, compilació determinista
 node tools/prova.js               # unes 75 comprovacions en un navegador de debò
 ```

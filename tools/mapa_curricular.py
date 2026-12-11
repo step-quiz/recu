@@ -388,6 +388,14 @@ SABERS_4ESO_APL = [
          repas=[(5, "formula_general", None), (5, "factoritzacio", None)],
          llibre=[("4eso-apl", 5, None)], bogdan=["equacions-1r2n-grau"]),
 
+    # No és al Repartiment 2025-26 de 4t; el Decret 175/2022 hi posa les
+    # inequacions lineals i el departament ha decidit afegir-les a 4t. Les
+    # hores no surten del Repartiment: són una estimació (4).
+    dict(id="4eso-apl-alg-inequacions", sentit="algebraic", titol="Inequacions de 1r grau", hores=4,
+         detall="Inequacions de 1r grau amb una incògnita. Solució en forma de desigualtat "
+                "i d'interval. Problemes que porten a una inequació.",
+         repas=[], llibre=[("4eso-apl", 10, None)], bogdan=[]),
+
     dict(id="4eso-apl-alg-quadratica", sentit="algebraic", titol="Funció quadràtica", hores=8,
          detall="y=ax²; y=ax²+c. Punts de tall amb els eixos de y=ax²+bx+c. Vocabulari "
                 "de la paràbola. Coordenades del vèrtex.",
@@ -485,6 +493,11 @@ SABERS_4ESO_ACA = [
                 "i discriminant. Problemes que porten a una equació de 2n grau.",
          repas=[(5, "formula_general", None), (5, "factoritzacio", None)],
          llibre=[("4eso", 4, [2, 3, 4])], bogdan=["equacions-1r2n-grau"]),
+
+    dict(id="4eso-aca-alg-inequacions", sentit="algebraic", titol="Inequacions de 1r grau", hores=4,
+         detall="Inequacions de 1r grau amb una incògnita. Solució en forma de desigualtat "
+                "i d'interval. Problemes que porten a una inequació.",
+         repas=[], llibre=[], bogdan=[]),
 
     dict(id="4eso-aca-alg-quadratica", sentit="algebraic", titol="Funció quadràtica", hores=8,
          detall="y=ax²; y=ax²+c. Punts de tall amb els eixos de y=ax²+bx+c. Vocabulari "

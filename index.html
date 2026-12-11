@@ -36,9 +36,17 @@
       </select>
     </label>
     <div class="barra-accions">
+      <button class="btn icona" id="desfes" title="Desfés (Ctrl+Z)" aria-label="Desfés" disabled>&#8630;</button>
+      <button class="btn icona" id="refes" title="Refés (Ctrl+Maj+Z)" aria-label="Refés" disabled>&#8631;</button>
       <button class="btn principal" id="imprimeix">Imprimeix la prova<small id="pagines"></small></button>
     </div>
   </header>
+
+  <!-- Avís breu després d'un canvi gran, amb «Desfés» a tocar. -->
+  <div class="avis-canvi" id="avis-canvi" role="status" hidden>
+    <span id="avis-canvi-text"></span>
+    <button class="btn petit" id="avis-canvi-desfes">Desfés</button>
+  </div>
 
   <!-- pestanyes per a pantalles estretes -->
   <nav class="mobil-pestanyes" role="tablist">
@@ -218,6 +226,13 @@
 <script src="assets/js/generadors.js"></script>
 <script src="assets/js/composa.js"></script>
 <script src="assets/js/full.js"></script>
+<!-- El controlador, en sis fitxers que comparteixen window.RecuApp.
+     L'ordre importa: cada un fa servir el que han deixat els d'abans. -->
+<script src="assets/js/app-estat.js"></script>
+<script src="assets/js/app-composicio.js"></script>
+<script src="assets/js/app-continguts.js"></script>
+<script src="assets/js/app-llista.js"></script>
+<script src="assets/js/app-full.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

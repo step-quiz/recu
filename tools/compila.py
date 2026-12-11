@@ -2,7 +2,9 @@
 """
 Compila el banc de preguntes i el mapa curricular de l'eina.
 
-  python3 tools/compila.py --repas <ruta-a-repas-main> --llibre <ruta-a-llibre-main>
+  python3 tools/compila.py                    # compilació completa amb el submòdul tools/repas
+  python3 tools/compila.py --nomes-propis     # només generadors.js i el mapa
+  python3 tools/compila.py --repas <ruta> [--llibre <ruta>]
 
 Llegeix els dotze `data/fullN.js` de repàs, es queda només amb els ítems que
 el mapa curricular assigna a algun saber de 1r a 4t d'ESO, i escriu:
@@ -18,6 +20,7 @@ La compilació és determinista: mateixes entrades, mateixa sortida.
 """
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -348,8 +351,15 @@ def repas_de_les_fonts(ruta_repas, ruta_llibre):
     # en afegir 3r el seu llibre no s'hi va llegir mai i el pla de repàs de
     # 3r sortia sense cap referència.
     llibre = {}
+    # Sense `--llibre`, els títols d'un llibre que no té instantània a
+    # tools/llibre/ es conserven dels de l'última compilació.
+    anteriors = {}
+    ruta_ref = os.path.join(ARREL, "assets", "js", "referencies.json")
+    if not ruta_llibre and os.path.exists(ruta_ref):
+        with open(ruta_ref, encoding="utf-8") as f:
+            anteriors = json.load(f).get("llibre", {})
     for c in cursos_de_llibre():
-        d = llibre_de_curs(c, ruta_llibre, avisos)
+        d = llibre_de_curs(c, ruta_llibre, avisos) or anteriors.get(c)
         if d:
             llibre[c] = d
     return {"items": items, "per_saber": per_saber, "llibre": llibre,
@@ -403,7 +413,13 @@ def repas_compilat(sortida, avisa=True):
             if avisa and s["id"] not in per_saber and s["repas"]:
                 avisos.append(f"{s['id']}: saber nou, sense ítems de repàs; "
                               "cal la compilació completa (--repas i --llibre)")
-    return {"items": items, "per_saber": per_saber, "llibre": mapa["llibre"],
+    ruta_ref = os.path.join(sortida, "referencies.json")
+    if os.path.exists(ruta_ref):
+        with open(ruta_ref, encoding="utf-8") as f:
+            llibre = json.load(f).get("llibre", {})
+    else:   # mapa.js d'abans, que encara el portava
+        llibre = mapa.get("llibre", {})
+    return {"items": items, "per_saber": per_saber, "llibre": llibre,
             "vetats": {}, "avisos": avisos}
 
 
@@ -482,9 +498,16 @@ def compila(repas, sortida):
 
     items_sortida = dict(repas["items"])   # id global -> ítem
     cursos_sortida = []
+    referencies_sabers = {}
     avisos = list(repas["avisos"])
     n_propis = 0
+    # L'`ex` de cada generador és la seva posició a `generadors.js` (ordre de
+    # registre): un generador nou al final no mou el número dels altres.
+    # Abans era l'ordre de trobada recorrent el mapa, i afegir un saber al
+    # mig de 4t renumerava tots els generadors que venien després.
     ex_generador = {}
+    for it in propis:
+        ex_generador.setdefault(it["gen"], len(ex_generador))
 
     # El nivell d'una variant NOVA (la que surt del botó ↻) no es pot mesurar
     # al navegador: el mesurador viu aquí. El que es fa és comprovar, per
@@ -576,9 +599,13 @@ def compila(repas, sortida):
                 "detall": s["detall"],
                 "items": ids,
                 "perNivell": [per_niv[1], per_niv[2], per_niv[3]],
+            })
+            # Les referències al llibre i a Bogdan no les fa servir el
+            # navegador: van a referencies.json, fora de mapa.js.
+            referencies_sabers[s["id"]] = {
                 "llibre": [{"curs": c, "ud": u, "act": a} for (c, u, a) in s["llibre"]],
                 "bogdan": [{"id": b, "titol": BOGDAN.get(b, b)} for b in s["bogdan"]],
-            })
+            }
 
         cursos_sortida.append({
             "id": curs["id"], "titol": curs["titol"],
@@ -590,16 +617,29 @@ def compila(repas, sortida):
 
     items = [items_sortida[k] for k in sorted(items_sortida,
              key=lambda g: ordre_item(items_sortida[g]))]
+    # Empremta del banc: canvia si canvia qualsevol pregunta, solució o
+    # nivell. L'adreça la guarda, i en obrir un enllaç fet amb una altra
+    # versió l'eina avisa que algunes preguntes poden ser diferents.
+    cos_items = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+    versio = hashlib.sha256(cos_items.encode("utf-8")).hexdigest()[:10]
     with open(os.path.join(sortida, "banc.js"), "w", encoding="utf-8") as f:
         f.write(capcalera + "window.BANC = ")
-        json.dump({"items": items}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write('{"versio":' + json.dumps(versio) + ',"items":' + cos_items + "}")
         f.write(";\n")
 
     with open(os.path.join(sortida, "mapa.js"), "w", encoding="utf-8") as f:
         f.write(capcalera + "window.MAPA = ")
-        json.dump({"cursos": cursos_sortida, "llibre": repas["llibre"]},
+        json.dump({"cursos": cursos_sortida,
+                   "blocsDeFraccions": sorted(BLOCS_DE_FRACCIONS)},
                   f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
+
+    # Referències per al professor (unitats del llibre, fitxes de Bogdan):
+    # no les carrega el navegador; les llegeix `--nomes-propis`.
+    with open(os.path.join(sortida, "referencies.json"), "w", encoding="utf-8") as f:
+        json.dump({"llibre": repas["llibre"], "sabers": referencies_sabers},
+                  f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
 
     # ------------------------------------------------------------- informe
     print(f"Ítems al banc: {len(items)}  ({n_propis} propis, {len(items) - n_propis} de repàs)")
@@ -628,30 +668,93 @@ def compila(repas, sortida):
             print("  -", a)
 
 
+XIFRES_INICI = "<!-- xifres:inici (les escriu tools/compila.py; no les editeu a mà) -->"
+XIFRES_FI = "<!-- xifres:fi -->"
+README = os.path.join(ARREL, "README.md")
+
+
+def bloc_xifres(sortida):
+    """Les xifres del banc, llegides dels fitxers generats, en Markdown.
+
+    El README en donava a mà i es quedaven velles (111 generadors quan n'hi
+    havia 138). Ara les escriu la compilació i `prova_compilacio.py`
+    comprova que el README les porti al dia."""
+    banc = llegeix_generat(os.path.join(sortida, "banc.js"))
+    mapa = llegeix_generat(os.path.join(sortida, "mapa.js"))
+    items = banc["items"]
+    propis = [i for i in items if i.get("gen")]
+    generadors = len({i["gen"] for i in propis})
+    sabers = [s for c in mapa["cursos"] for s in c["sabers"]]
+    tres = sum(1 for s in sabers if all(n > 0 for n in s["perNivell"]))
+    linies = [
+        XIFRES_INICI,
+        f"- Cursos: {len(mapa['cursos'])} · sabers: {len(sabers)} · "
+        f"sabers amb preguntes dels tres nivells: {tres}",
+        f"- Preguntes al banc: {len(items)} ({len(items) - len(propis)} de `repas`, "
+        f"{len(propis)} del catàleg de material propi) · generadors: {generadors}",
+        f"- Empremta del banc (`BANC.versio`): `{banc.get('versio', '')}`",
+        XIFRES_FI,
+    ]
+    return "\n".join(linies)
+
+
+def posa_xifres_al_readme(bloc):
+    with open(README, encoding="utf-8") as f:
+        text = f.read()
+    if XIFRES_INICI not in text or XIFRES_FI not in text:
+        print("Avís: el README no té el bloc de xifres; no s'ha actualitzat.")
+        return
+    ini = text.index(XIFRES_INICI)
+    fi = text.index(XIFRES_FI) + len(XIFRES_FI)
+    nou = text[:ini] + bloc + text[fi:]
+    if nou != text:
+        with open(README, "w", encoding="utf-8") as f:
+            f.write(nou)
+
+
 def main():
     p = argparse.ArgumentParser(
         description="Genera assets/js/banc.js i assets/js/mapa.js.")
-    p.add_argument("--repas", help="carpeta de repas-main (compilació completa)")
-    p.add_argument("--llibre", help="carpeta de llibre-main (compilació completa)")
+    p.add_argument("--repas", help="carpeta de repas-main (compilació completa). "
+                                    "Per defecte, el submòdul tools/repas si hi és")
+    p.add_argument("--llibre", help="carpeta de llibre-main (opcional: sense, els títols "
+                                     "surten de les instantànies de tools/llibre/)")
     p.add_argument("--afegeix-repas", metavar="REPAS",
                    help="carpeta de repas-main: afegeix al banc.js que ja hi ha només "
                         "els sabers nous del mapa, sense tocar els cursos existents")
     p.add_argument("--nomes-propis", action="store_true",
                    help="refà només el material propi (generadors.js) i el mapa, "
                         "reaprofitant la part de repàs del banc.js que ja hi ha")
-    p.add_argument("--sortida", default=os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "assets", "js"))
+    p.add_argument("--xifres", action="store_true",
+                   help="només escriu per pantalla el bloc de xifres del README")
+    p.add_argument("--sortida", default=os.path.join(ARREL, "assets", "js"))
     args = p.parse_args()
+
+    if args.xifres:
+        print(bloc_xifres(args.sortida))
+        return
+
+    # El repàs viu al submòdul `tools/repas` (un enllaç al repo `repas`, no
+    # una còpia): sense `--repas`, si hi és, la compilació completa el fa servir.
+    submodul = os.path.join(ARREL, "tools", "repas")
+    if not args.repas and not args.afegeix_repas and not args.nomes_propis \
+            and os.path.isdir(os.path.join(submodul, "data")):
+        args.repas = submodul
 
     if args.afegeix_repas:
         repas = repas_afegint(args.afegeix_repas, args.sortida)
     elif args.nomes_propis:
         repas = repas_compilat(args.sortida)
-    elif args.repas and args.llibre:
+    elif args.repas:
         repas = repas_de_les_fonts(args.repas, args.llibre)
     else:
-        p.error("cal --repas i --llibre, o bé --afegeix-repas, o bé --nomes-propis")
+        p.error("cal el submòdul tools/repas (git submodule update --init), "
+                "--repas, --afegeix-repas o --nomes-propis")
     compila(repas, args.sortida)
+    # El README només es toca quan es compila al repositori, no a la carpeta
+    # temporal de prova_compilacio.py.
+    if os.path.abspath(args.sortida) == os.path.abspath(os.path.join(ARREL, "assets", "js")):
+        posa_xifres_al_readme(bloc_xifres(args.sortida))
 
 
 if __name__ == "__main__":

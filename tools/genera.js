@@ -365,6 +365,27 @@ function comprova() {
       }
     });
 
+  /* Pou real de cada generador sobre POU llavors: preguntes diferents i
+     «esquelets» diferents (el text amb els nombres esborrats). Si cada
+     variant té un text propi, és una llista d'enunciats fixos i ha de dur
+     `tipus: 'llista'` (l'eina hi amaga el dau); i a l'inrevés. */
+  const POU = 1000, petits = [];
+  for (const g of GEN.llista) {
+    const textos = new Set(), esquelets = new Set();
+    for (let s = 0; s < POU; s++) {
+      const it = GEN.crea(g.id, 'c' + s);
+      const t = (it.cap || '') + '|' + it.enunciat + '|' + (it.figura || '');
+      textos.add(t);
+      esquelets.add(t.replace(/\d+([.,]\d+)?/g, '#'));
+    }
+    const esLlista = textos.size > 1 && textos.size === esquelets.size;
+    if (esLlista && g.tipus !== 'llista')
+      errors.push(`${g.id}: cada variant és un enunciat fix (${textos.size}); cal tipus: 'llista'`);
+    if (!esLlista && g.tipus === 'llista')
+      errors.push(`${g.id}: porta tipus: 'llista' però les variants només canvien de nombres`);
+    if (textos.size < 20) petits.push(`${g.id} (${textos.size})`);
+  }
+
   const cat = catalog();
   console.log(`Generadors: ${GEN.llista.length}`);
   console.log(`Variants provades: ${variants}`);
@@ -375,6 +396,9 @@ function comprova() {
   Object.keys(perSaber).sort().forEach(s => {
     console.log(`  ${s.padEnd(26)} ${String(perSaber[s]).padStart(3)}`);
   });
+
+  console.log(`\nAvís: ${petits.length} generadors donen menys de 20 preguntes diferents ` +
+              `sobre ${POU} llavors:\n  ` + petits.join(', '));
 
   if (errors.length) {
     console.log('\nERRORS:');
