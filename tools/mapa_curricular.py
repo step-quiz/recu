@@ -604,6 +604,13 @@ EXCLOSOS = {
     "f12-238b": "«quin d'aquests és un exemple» — necessita les opcions del test",
     "f11-369a": "«quina d'aquestes variables» — necessita les opcions del test",
     "f11-369b": "«quina d'aquestes variables» — necessita les opcions del test",
+    # Estudi d'una funció «descrita per la seva gràfica»: l'enunciat descrivia la
+    # corba amb paraules (206a, ni tan sols en porta) i la figura sortia a 52 mm
+    # amb marques cada dues unitats. Els substitueix el generador propi
+    # `fun-estudi-grafica` (generadors.js).
+    "f10-206a": "gràfica descrita amb paraules — substituït per fun-estudi-grafica",
+    "f10-206b": "gràfica descrita amb paraules i massa petita — substituït per fun-estudi-grafica",
+    "f10-206c": "gràfica descrita amb paraules i massa petita — substituït per fun-estudi-grafica",
 }
 
 # Fitxers de "Mates amb Bogdan": material d'ampliació, no genera preguntes.

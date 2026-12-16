@@ -561,6 +561,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dades th{background:#F0F0F0;font-size:12pt}
 .figura{max-width:52mm;height:auto;color:#000;overflow:visible;--fig-plena:#EFEFEF;--fig-marca:#000}
 .fig-etq{font:600 24px var(--ui);fill:#000}
+/* Gràfiques de funcions (generadors fun-*): l'SVG porta l'amplada en mm
+   (8 o 7 mm per unitat), o sigui que no les limita el màxim de 52 mm. */
+.figura.fig-func{max-width:100%}
+.clau-enunciat .figura.fig-func{max-width:70mm}
+.clau-resposta .figura.fig-func{max-width:100%}
+.clau-resposta .dades{font-size:10pt;font-weight:400}
+.clau-taula .dades th,.clau-taula .dades td{text-align:center}
+.clau-resposta .dades th,.clau-resposta .dades td{padding:.5mm 1mm}
+/* Taula de valors per omplir: cel·les amb lloc per escriure-hi. */
+.dades.omplir td{min-width:9mm;height:7mm}
+/* Un apartat que és només la figura (fun-estudi-grafica): amb `baseline`,
+   la lletra «a)» s'alineava amb la base de l'SVG i quedava a sota. */
+.pregunta-cap:has(> .pregunta-cos > .figura-cont:first-child){align-items:flex-start}
 .fig-etq.petita{font-size:10.5px;fill:#333}
 
 /* espai de resposta: quadrícula de 5 mm, com el paper de mates */

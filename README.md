@@ -15,8 +15,8 @@ Genera dos documents des d'una sola selecció de continguts:
 
 <!-- xifres:inici (les escriu tools/compila.py; no les editeu a mà) -->
 - Cursos: 5 · sabers: 78 · sabers amb preguntes dels tres nivells: 50
-- Preguntes al banc: 1716 (878 de `repas`, 838 del catàleg de material propi) · generadors: 143
-- Empremta del banc (`BANC.versio`): `248ba2473d`
+- Preguntes al banc: 1731 (875 de `repas`, 856 del catàleg de material propi) · generadors: 146
+- Empremta del banc (`BANC.versio`): `32cb932f73`
 <!-- xifres:fi -->
 
 ---
@@ -425,7 +425,27 @@ al fitxer:
   A 3r no es filtren.
 - **`EXCLOSOS`** — tres enunciats es referien a unes opcions que aquí no
   s'imprimeixen («quin d'aquests valors pot tenir *x*?») i sense la llista no es
-  poden respondre.
+  poden respondre. També hi són els `f10-206a/b/c` («Fes l'estudi complet…
+  de cada funció, descrita per la seva gràfica»): l'enunciat descrivia la corba
+  amb paraules i la figura sortia a 52 mm amb marques cada dues unitats. Els
+  substitueix el generador propi `fun-estudi-grafica` (vegeu més avall).
+
+### Funcions de 3r: gràfiques grans i taules de valors
+
+Tres generadors de «Estudi d'una funció» (`3eso-alg-funcions`) dibuixen el pla
+cartesià amb `svgPla` (`generadors.js`): quadrícula, marca i número a **cada**
+unitat, i una mida fixa a paper (8 mm per unitat; 7 mm a les taules), que no
+limita el màxim de 52 mm de les altres figures (classe `fig-func`).
+
+| Generador | Nivell | Què demana |
+|---|---|---|
+| `fun-estudi-grafica` | 2 | Només la gràfica i les preguntes: domini, recorregut, creixement i decreixement, màxims i mínims. Paràboles amb el vèrtex marcat (`A(1, −3)`) i cúbiques amb els dos extrems relatius marcats (`A`, `B`). Les fletxes dels extrems de la corba diuen que continua. |
+| `fun-taula-polinomi` | 1 | Una funció polinòmica senzilla (lineal, quadràtica, cúbica), una taula de 5 a 7 valors de *x* per omplir i un pla buit per dibuixar-hi la gràfica. |
+| `fun-taula-racional` | 2 | El mateix amb $k/x$ o $\pm 4/(x-a)$ (6 a 8 valors). Els passos recorden que les dues branques no s'uneixen. |
+
+La solució de les taules porta la taula plena i la gràfica, amb els punts i
+l'asímptota a traços. Les dues de taula són `tipus: 'llista'`: cada variant és
+una família de funció diferent i no «uns altres nombres».
 
 ### El material de nivell 1 de cada saber
 
@@ -657,8 +677,9 @@ python3 tools/compila.py --nomes-propis
 Refà el material propi i el mapa i reaprofita la part de repàs del `banc.js` que
 ja hi ha. Sense cap canvi, dona un `banc.js` idèntic byte a byte. El que no pot
 fer és *afegir* ítems de repàs a un saber: sí que els pot treure (si l'`repas` d'un saber s'estreny o es buida,
-els ítems que ja no hi encaixen en surten), però afegir-ne, i canviar els
-`VETOS` o els `EXCLOSOS`, vol la compilació completa.
+els ítems que ja no hi encaixen en surten, i un ítem nou als `EXCLOSOS` també
+en surt), però afegir-ne, i canviar els `VETOS` o treure ítems dels `EXCLOSOS`,
+vol la compilació completa.
 
 La compilació s'atura si el nivell que declara un generador no és el que mesura
 `calcula_nivell`: el navegador fa servir el declarat per a les variants noves

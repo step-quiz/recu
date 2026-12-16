@@ -386,7 +386,10 @@ def repas_compilat(sortida, avisa=True):
     """
     banc = llegeix_generat(os.path.join(sortida, "banc.js"))
     mapa = llegeix_generat(os.path.join(sortida, "mapa.js"))
-    items = {it["id"]: it for it in banc["items"] if it["full"] != 0}
+    # Un ítem afegit a EXCLOSOS després de l'última compilació completa també
+    # en surt: excloure és estrènyer, i no cal tenir les fonts.
+    items = {it["id"]: it for it in banc["items"]
+             if it["full"] != 0 and it["id"] not in EXCLOSOS}
     per_saber, avisos = {}, []
     # El `repas` de cada saber a `mapa_curricular.py` pot haver canviat des de
     # l'última compilació completa. Es pot ESTRÈNYER sense les fonts (un ítem
