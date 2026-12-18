@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Omple el catàleg d'ítems propis a partir de `assets/js/generadors.js`.
+   Omple el catàleg d'ítems propis a partir de `assets/js/generadors/`.
 
    No escriu cap fitxer: el catàleg surt per stdout i el consumeix
    `tools/compila.py`.
@@ -27,7 +27,8 @@
    nivell declarat per cada generador és el que de debò tenen totes.
 
    La mida del catàleg (`PER_GENERADOR`) només decideix quantes variants
-   entren a `banc.js` per triar-ne a l'atzar; el pou del dau és infinit.
+   entren a `banc.js` per triar-ne a l'atzar. El pou real de cada generador
+   (preguntes diferents) el mesura `--comprova` i és finit: en alguns, petit.
    =========================================================================== */
 'use strict';
 
@@ -37,7 +38,7 @@ const path = require('path');
 const arrel = path.resolve(__dirname, '..');
 global.window = global;
 require(path.join(arrel, 'assets/js/atzar.js'));
-require(path.join(arrel, 'assets/js/generadors.js'));
+require('./carrega_generadors');
 
 const GEN = global.GENERADORS;
 const PER_GENERADOR = 6;      // variants de cada generador que van al catàleg

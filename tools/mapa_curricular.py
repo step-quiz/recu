@@ -440,7 +440,7 @@ SABERS_4ESO_APL = [
 # A no fa: trigonometria, logaritmes i funció logarítmica, variància i desviació
 # típica, combinatòria amb fórmules i binomi). Mateixos sufixos que A
 # (`4eso-aca-X` <-> `4eso-apl-X`), de manera que els generadors d'A serveixen
-# també aquí (vegeu `reg` a generadors.js). Llibre: `4eso` (4t B, UD1–UD10).
+# també aquí (vegeu `reg` a assets/js/generadors/nucli.js). Llibre: `4eso` (4t B, UD1–UD10).
 SABERS_4ESO_ACA = [
     dict(id="4eso-aca-lec", sentit="lectora", titol="Comprensió lectora matemàtica", hores=16,
          detall="Vocabulari específic. Obtenció d'informació en textos d'àmbit "
@@ -588,7 +588,11 @@ BLOCS_DE_FRACCIONS = {"fraccions", "decimals", "percentatges",
                       # racional) o la notació de la funció (y=k/x)
                       "rea-fdp", "rea-pot-racional", "inv-hiperbola", "rea-classifica",
                       # 4t B: els valors exactes (1/2, √3/2…) són el contingut
-                      "trig-notables", "trig-reduccio", "trig-raons"}
+                      "trig-notables", "trig-reduccio", "trig-raons",
+                      # 1r i 2n: generadors de fraccions i de potències de fracció
+                      "fra-simplifica", "fra-simplifica-gran", "fra-mateix-den", "fra-dun-nombre", "fra-compara",
+                      "fra-suma-resta", "fra-producte", "fra-problema", "fra-combinades",
+                      "pot-base-fraccio"}
 
 # Blocs on l'arrel no exacta ÉS el contingut que s'avalua. A la resta, una
 # arrel lletja a l'enunciat és artificial (ningú mesura un trapezi i li surt

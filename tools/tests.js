@@ -9,7 +9,7 @@ const arrel = path.resolve(__dirname, '..');
 require(path.join(arrel, 'assets/js/mapa.js'));
 require(path.join(arrel, 'assets/js/banc.js'));
 require(path.join(arrel, 'assets/js/atzar.js'));
-require(path.join(arrel, 'assets/js/generadors.js'));
+require('./carrega_generadors');
 require(path.join(arrel, 'assets/js/composa.js'));
 require(path.join(arrel, 'assets/js/full.js'));
 
@@ -142,6 +142,15 @@ console.log('Generadors propis');
 {
   const G = window.GENERADORS;
   comprova('hi ha generadors carregats', G.llista.length > 40, String(G.llista.length));
+  /* Els continguts nuclears de 1r i 2n tenien només les preguntes fixes de
+     `repas`. Ara tenen generadors: cap d'ells no pot tornar a dependre
+     només del banc fix. */
+  comprova('fraccions, naturals, enters, potències, percentatges i centralització tenen generadors',
+    ['1eso-num-fraccions', '1eso-num-naturals', '2eso-num-fraccions', '2eso-num-enters',
+     '2eso-num-potencies', '2eso-num-percentatges', '2eso-est-centralitzacio']
+      .every(id => G.llista.some(g => g.sabers.includes(id))));
+  comprova('cap generador no es registra dues vegades',
+    new Set(G.llista.map(g => g.id)).size === G.llista.length);
   comprova('cap id de generador repetit',
     new Set(G.llista.map(g => g.id)).size === G.llista.length);
   comprova('tots declaren sabers i nivell',

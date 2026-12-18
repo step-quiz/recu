@@ -10,7 +10,7 @@ diferents, i comprova que totes dues sortides siguin idèntiques, byte a
 byte, als `assets/js/banc.js` i `assets/js/mapa.js` del repositori.
 
 Atrapa dues coses:
-  - algú ha tocat `generadors.js` o `mapa_curricular.py` i no ha
+  - algú ha tocat `assets/js/generadors/` o `mapa_curricular.py` i no ha
     recompilat: el navegador faria servir un generador que el catàleg no
     coneix, o un títol que el mapa no diu;
   - la compilació ha deixat de ser determinista. Ja va passar: les
@@ -58,11 +58,19 @@ def main():
         al_dia = bloc in f.read()
     print(f"  {'ok   ' if al_dia else 'FALLA'} el bloc de xifres del README està al dia")
     fallades += not al_dia
+    # El mesurador de nivell llegeix una fracció com dos nombres: abans
+    # llegia \dfrac{12}{18} com 1218, i 19 ítems pujaven de nivell per això.
+    sys.path.insert(0, os.path.join(ARREL, "tools"))
+    sys.dont_write_bytecode = True
+    from compila import text_pla
+    fraccio = text_pla(r"$\dfrac{12}{18}+\frac{3}{4}$") == "12 18+ 3 4"
+    print(f"  {'ok   ' if fraccio else 'FALLA'} el mesurador llegeix una fracció com dos nombres")
+    fallades += not fraccio
     if fallades:
         print("\nCal recompilar:  python3 tools/compila.py --nomes-propis\n"
               "Si després d'això segueix fallant amb una sola de les llavors, "
               "la compilació ha deixat de ser determinista.")
-    print(f"\n{2 * len(GENERATS) + 1 - fallades} correctes, {fallades} fallades")
+    print(f"\n{2 * len(GENERATS) + 2 - fallades} correctes, {fallades} fallades")
     sys.exit(1 if fallades else 0)
 
 

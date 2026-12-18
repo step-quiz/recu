@@ -3,7 +3,7 @@
 Compila el banc de preguntes i el mapa curricular de l'eina.
 
   python3 tools/compila.py                    # compilació completa amb el submòdul tools/repas
-  python3 tools/compila.py --nomes-propis     # només generadors.js i el mapa
+  python3 tools/compila.py --nomes-propis     # només assets/js/generadors/ i el mapa
   python3 tools/compila.py --repas <ruta> [--llibre <ruta>]
 
 Llegeix els dotze `data/fullN.js` de repàs, es queda només amb els ítems que
@@ -65,6 +65,9 @@ def text_pla(html):
     """Enunciat sense etiquetes ni ordres de LaTeX, per mesurar-ne la llargada."""
     t = re.sub(r"<[^>]+>", " ", html or "")
     t = re.sub(r"\\[a-zA-Z]+", " ", t)
+    # Entre dos grups seguits ({12}{18}, d'una fracció) hi ha d'haver un espai:
+    # sense, el numerador i el denominador es llegien com un sol nombre (1218).
+    t = re.sub(r"\}\s*\{", " ", t)
     t = re.sub(r"[${}\\]", "", t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -376,7 +379,7 @@ def llegeix_generat(ruta):
 def repas_compilat(sortida, avisa=True):
     """
     La mateixa part del banc, però treta del `banc.js` i el `mapa.js` que ja
-    hi ha. És el que fa `--nomes-propis`: per tocar `generadors.js` no cal
+    hi ha. És el que fa `--nomes-propis`: per tocar `assets/js/generadors/` no cal
     tenir a mà `repas` ni el llibre, i sense fonts no hi ha res a filtrar
     (els VETOS i els EXCLOSOS ja hi són aplicats).
 
@@ -487,7 +490,7 @@ def ordre_item(it):
 def compila(repas, sortida):
     """Afegeix el material propi a la part de repàs i escriu banc.js i mapa.js."""
     # Ítems escrits per al departament, per als continguts que el banc de
-    # repàs no cobreix. Els genera `assets/js/generadors.js`, que és el
+    # repàs no cobreix. Els genera `assets/js/generadors/`, que és el
     # mateix fitxer que fa servir el navegador per donar «uns altres
     # nombres»: si els tinguéssim aquí en Python, hi hauria dues versions
     # de cada exercici i acabarien divergint.
@@ -504,7 +507,7 @@ def compila(repas, sortida):
     referencies_sabers = {}
     avisos = list(repas["avisos"])
     n_propis = 0
-    # L'`ex` de cada generador és la seva posició a `generadors.js` (ordre de
+    # L'`ex` de cada generador és la seva posició a `assets/js/generadors/` (ordre de
     # registre): un generador nou al final no mou el número dels altres.
     # Abans era l'ordre de trobada recorrent el mapa, i afegir un saber al
     # mig de 4t renumerava tots els generadors que venien després.
@@ -526,7 +529,7 @@ def compila(repas, sortida):
         detall = "; ".join(f"{g} -> {sorted(n)}" for g, n in sorted(inestables.items()))
         raise SystemExit(
             "El nivell d'aquests generadors no és estable: " + detall +
-            "\nCal estrènyer-ne els paràmetres a assets/js/generadors.js.")
+            "\nCal estrènyer-ne els paràmetres a assets/js/generadors/.")
     # I el nivell mesurat ha de ser el que el generador declara: és el que
     # el navegador fa servir per a les variants noves (↻ i el selector de
     # nivell de cada pregunta), sense poder-lo mesurar.
@@ -536,7 +539,7 @@ def compila(repas, sortida):
     if mentiders:
         detall = "; ".join(f"{g} declara {d} i fa {m}" for g, (d, m) in sorted(mentiders.items()))
         raise SystemExit("El nivell declarat d'aquests generadors no és el mesurat: " +
-                         detall + "\nCal corregir `nivell` a assets/js/generadors.js.")
+                         detall + "\nCal corregir `nivell` a assets/js/generadors/.")
 
     for curs in CURSOS:
         sabers = []
@@ -671,7 +674,7 @@ def compila(repas, sortida):
             print("  -", a)
 
 
-XIFRES_INICI = "<!-- xifres:inici (les escriu tools/compila.py; no les editeu a mà) -->"
+XIFRES_INICI = "<!-- xifres:inici (written by tools/compila.py; do not edit) -->"
 XIFRES_FI = "<!-- xifres:fi -->"
 README = os.path.join(ARREL, "README.md")
 
@@ -691,11 +694,11 @@ def bloc_xifres(sortida):
     tres = sum(1 for s in sabers if all(n > 0 for n in s["perNivell"]))
     linies = [
         XIFRES_INICI,
-        f"- Cursos: {len(mapa['cursos'])} · sabers: {len(sabers)} · "
-        f"sabers amb preguntes dels tres nivells: {tres}",
-        f"- Preguntes al banc: {len(items)} ({len(items) - len(propis)} de `repas`, "
-        f"{len(propis)} del catàleg de material propi) · generadors: {generadors}",
-        f"- Empremta del banc (`BANC.versio`): `{banc.get('versio', '')}`",
+        f"- Courses: {len(mapa['cursos'])} · curriculum items (sabers): {len(sabers)} · "
+        f"with questions at all three levels: {tres}",
+        f"- Questions in the bank: {len(items)} ({len(items) - len(propis)} from `repas`, "
+        f"{len(propis)} generator catalogue variants) · generators: {generadors}",
+        f"- Bank fingerprint (`BANC.versio`): `{banc.get('versio', '')}`",
         XIFRES_FI,
     ]
     return "\n".join(linies)
@@ -726,7 +729,7 @@ def main():
                    help="carpeta de repas-main: afegeix al banc.js que ja hi ha només "
                         "els sabers nous del mapa, sense tocar els cursos existents")
     p.add_argument("--nomes-propis", action="store_true",
-                   help="refà només el material propi (generadors.js) i el mapa, "
+                   help="refà només el material propi (assets/js/generadors/) i el mapa, "
                         "reaprofitant la part de repàs del banc.js que ja hi ha")
     p.add_argument("--xifres", action="store_true",
                    help="només escriu per pantalla el bloc de xifres del README")
