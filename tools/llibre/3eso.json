@@ -1,0 +1,262 @@
+{
+ "label": "3r ESO",
+ "prefix": "3eso",
+ "units": [
+  {
+   "num": 1,
+   "title": "Del virus a la galàxia: potències i notació científica",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Un nombre que no cap a la pantalla"
+    },
+    {
+     "num": 2,
+     "title": "Les regles del joc de les potències"
+    },
+    {
+     "num": 3,
+     "title": "L'exponent negatiu i les arrels"
+    },
+    {
+     "num": 4,
+     "title": "Neix la notació científica"
+    },
+    {
+     "num": 5,
+     "title": "Operar i estimar amb nombres extrems"
+    },
+    {
+     "num": 6,
+     "title": "El mapa del sentit numèric"
+    },
+    {
+     "num": 7,
+     "title": "Projecte: del virus a la galàxia"
+    },
+    {
+     "num": 8,
+     "title": "Repàs de l'examen de la unitat 1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "És una qüestió de sort?",
+   "activities": [
+    {
+     "num": 1,
+     "title": "És just aquest joc?"
+    },
+    {
+     "num": 2,
+     "title": "El llenguatge de l'atzar"
+    },
+    {
+     "num": 3,
+     "title": "Comptar sense oblidar-se de res"
+    },
+    {
+     "num": 4,
+     "title": "Provar-ho moltes vegades"
+    },
+    {
+     "num": 5,
+     "title": "La regla de Laplace"
+    },
+    {
+     "num": 6,
+     "title": "Laboratori d'atzar"
+    },
+    {
+     "num": 7,
+     "title": "El mapa de la probabilitat"
+    },
+    {
+     "num": 8,
+     "title": "Projecte: és una qüestió de sort?"
+    },
+    {
+     "num": 9,
+     "title": "Repàs de l'examen de la unitat 2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Quant mesura l'institut?",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Fotomàtiques de mesura"
+    },
+    {
+     "num": 2,
+     "title": "Tales i els triangles semblants"
+    },
+    {
+     "num": 3,
+     "title": "Mesurar amb l'ombra"
+    },
+    {
+     "num": 4,
+     "title": "Àrees i volums dels cossos bàsics"
+    },
+    {
+     "num": 5,
+     "title": "Con, esfera i l'efecte de la raó"
+    },
+    {
+     "num": 6,
+     "title": "El mapa de la semblança i la mesura"
+    },
+    {
+     "num": 7,
+     "title": "Projecte: dossier d'agrimensura de l'institut"
+    },
+    {
+     "num": 8,
+     "title": "Repàs de l'examen de la unitat 3"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Moviments al pla",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Moviments a la vista"
+    },
+    {
+     "num": 2,
+     "title": "Translacions i girs"
+    },
+    {
+     "num": 3,
+     "title": "Simetries i composició"
+    },
+    {
+     "num": 4,
+     "title": "Frisos i mosaics"
+    },
+    {
+     "num": 5,
+     "title": "El mapa dels moviments"
+    },
+    {
+     "num": 6,
+     "title": "Projecte: taller de mosaics"
+    },
+    {
+     "num": 7,
+     "title": "Repàs de l'examen de la unitat 4"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Parlem en mates",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Lletres que amaguen nombres"
+    },
+    {
+     "num": 2,
+     "title": "Monomis i polinomis"
+    },
+    {
+     "num": 3,
+     "title": "Les identitats notables"
+    },
+    {
+     "num": 4,
+     "title": "Factor comú i factoritzar"
+    },
+    {
+     "num": 5,
+     "title": "Equacions de 1r grau"
+    },
+    {
+     "num": 6,
+     "title": "Aïllar la incògnita que no és «x»"
+    },
+    {
+     "num": 7,
+     "title": "Per què cal un sistema"
+    },
+    {
+     "num": 8,
+     "title": "Mètodes de resolució de sistemes"
+    },
+    {
+     "num": 9,
+     "title": "El mètode gràfic i el nombre de solucions"
+    },
+    {
+     "num": 10,
+     "title": "El mapa de l'àlgebra i els sistemes"
+    },
+    {
+     "num": 11,
+     "title": "Manual de fórmules i detectius de dues incògnites"
+    },
+    {
+     "num": 12,
+     "title": "Repàs de l'examen de la unitat 5"
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "La funció més recta",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Coses que canvien alhora"
+    },
+    {
+     "num": 2,
+     "title": "Què és una funció i les seves quatre cares"
+    },
+    {
+     "num": 3,
+     "title": "La funció lineal y = mx: pendent i creixement"
+    },
+    {
+     "num": 4,
+     "title": "Movem la recta: la funció afí y = mx + n"
+    },
+    {
+     "num": 5,
+     "title": "De l'enunciat a la fórmula i tornada"
+    },
+    {
+     "num": 6,
+     "title": "Estudiar i comparar funcions; pont amb els sistemes"
+    },
+    {
+     "num": 7,
+     "title": "Estudiar una gràfica"
+    },
+    {
+     "num": 8,
+     "title": "El mapa de les funcions"
+    },
+    {
+     "num": 9,
+     "title": "Retrat funcional del món real"
+    },
+    {
+     "num": 10,
+     "title": "La galeria de funcions"
+    },
+    {
+     "num": 11,
+     "title": "Repàs de l'examen de la unitat 6"
+    }
+   ]
+  }
+ ]
+}

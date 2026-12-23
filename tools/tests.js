@@ -3,6 +3,7 @@
    sinó les tres coses que si es trenquen fan mal en paper: que la suma de
    punts doni el que toca, que no es repeteixi cap pregunta i que el mateix
    codi doni sempre el mateix examen. */
+const fs = require('fs');
 const path = require('path');
 global.window = global;
 const arrel = path.resolve(__dirname, '..');
@@ -11,6 +12,8 @@ require(path.join(arrel, 'assets/js/banc.js'));
 require(path.join(arrel, 'assets/js/atzar.js'));
 require('./carrega_generadors');
 require(path.join(arrel, 'assets/js/composa.js'));
+require(path.join(arrel, 'assets/js/consignes.js'));
+require(path.join(arrel, 'assets/js/promocions.js'));
 require(path.join(arrel, 'assets/js/full.js'));
 
 let ok = 0, ko = 0;
@@ -75,6 +78,80 @@ comprova('cap ítem repeteix l\'encapçalament dins de l\'enunciat',
   window.BANC.items.every(i => !i.cap ||
     !i.enunciat.replace(/<[^>]+>/g, '').trim().toLowerCase()
       .startsWith(i.cap.replace(/<[^>]+>/g, '').trim().toLowerCase().slice(0, 25))));
+/* Cap pregunta d'un curs demana el que encara no s'hi ha fet. Es mira
+   l'enunciat i la solució de cada ítem compilat; el motiu de cada veto és a
+   VETOS_ITEM, a tools/mapa_curricular.py. */
+{
+  const sol = i => JSON.parse(Buffer.from(i.sol, 'base64').toString('utf8')).r;
+  const del = curs => cursos.find(c => c.id === curs).sabers.filter(s => s.sentit !== 'lectora')
+    .flatMap(s => s.items.map(x => [s.id, banc[x]]));
+  const NEGATIU = /(^|[$({[=,:]|\\left[([]|\\cdot)\s*-\s*(\d|\\d?frac|\\left)|\\d?frac\{-/;
+  const EXP_NEGATIU = /\^\{?\s*-/;
+  const FUNCIO = /\bf\(x\)|funció(?! de \$\\pi)|\by\s*=|\bdomini\b/i;
+  const falla = (curs, re, que, text) => {
+    const L = del(curs).filter(([, i]) => re.test(text(i))).map(([s, i]) => s + ':' + i.id);
+    comprova(`${curs}: ${que}`, !L.length, L.slice(0, 6).join(' '));
+  };
+  const enunciat = i => i.cap + ' ' + i.enunciat, tot = i => enunciat(i) + ' ' + sol(i);
+  falla('1eso', NEGATIU, 'cap nombre negatiu', tot);
+  falla('1eso', /\\sqrt(?!\{\d+\}\$)|\d\\sqrt/, 'cap resultat amb arrels no exactes', i => /arr-/.test(i.id) ? '' : tot(i));
+  falla('1eso', EXP_NEGATIU, 'cap exponent negatiu', tot);
+  falla('1eso', FUNCIO, 'cap funció', enunciat);
+  falla('2eso', EXP_NEGATIU, 'cap exponent negatiu', enunciat);
+  falla('2eso', FUNCIO, 'cap funció', enunciat);
+}
+
+/* ------------------------------------------------ consignes en singular */
+{
+  /* Consignes en plural que es queden així encara que la pregunta surti sola:
+     parlen de més d'una cosa dins del mateix enunciat, o d'una dada comuna. */
+  const PLURAL_JUST = [
+    /^Efectua aquestes operacions combinades\.$/, /^Fes les operacions següents\.$/,
+    /^Resol les operacions següents\.$/,
+    /^Aquestes magnituds són /, /^Aquests dos triangles /, /^Aquesta taula recull /,
+    /d'aquestes dades/, /d'aquestes dues rectes/, /aquestes dues secants/, /entre aquests dos\.$/,
+    /a partir de les dades següents/, /amb les dades següents/, /sabent que|dades següents, expressades/,
+    /^Les dades següents corresponen /, /els resultats de l'enquesta/i,
+  ];
+  const plural = /\baquest(?:s|es)\b|\bsegüents\b|\bcada (?:llista|cas|paràbola|funció|igualtat|cadena|expressió|mesura|percentatge|un d)|\bcadascun\b/i;
+  const caps = new Set(window.BANC.items.map(i => i.cap).filter(Boolean));
+  window.GENERADORS.llista.forEach(g => {
+    for (let k = 0; k < 40; k++) caps.add(window.GENERADORS.crea(g.id, 'consigna-' + k).cap);
+  });
+  const orfes = [...caps].filter(c => c && c.length < 230 && plural.test(c) &&
+    !window.CONSIGNES[c] && !PLURAL_JUST.some(r => r.test(c)));
+  comprova('cada consigna en plural té la seva versió en singular', !orfes.length, orfes.slice(0, 5).join(' | '));
+  const sobren = Object.keys(window.CONSIGNES).filter(c => !caps.has(c));
+  comprova('cap clau de consignes.js no sobra', !sobren.length, sobren.slice(0, 5).join(' | '));
+  const F = window.Full, it = window.BANC.items.find(i => i.cap === 'Fes aquestes restes.');
+  const estat = n => ({ cfg: { encapcalaments: true }, preguntes: Array(n).fill({ itemId: it.id, saberId: it.sabers[0], punts: 1 }),
+    agrupacio: n > 1 ? { grups: [[0, 1]], etiquetes: ['1a', '1b'] } : null });
+  comprova('sola, en singular; amb apartats, en plural',
+    F.prova(estat(1), banc, sp).includes('Fes aquesta resta.') && F.clau(estat(1), banc, sp).includes('Fes aquesta resta.') &&
+    F.prova(estat(2), banc, sp).includes('Fes aquestes restes.') && !F.prova(estat(2), banc, sp).includes('Fes aquesta resta.'));
+
+  /* ------------------------------------------------------- «Per repassar» */
+  const sense = cursos.flatMap(c => c.sabers).filter(s => s.sentit !== 'lectora' && !(s.repassa || []).length);
+  comprova('tots els continguts, menys la comprensió lectora, diuen on repassar-los', !sense.length, sense.map(s => s.id).join());
+  const llibres = {};
+  const dolents = cursos.flatMap(c => c.sabers).flatMap(s => s.repassa || []).filter(r => {
+    const m = /^https:\/\/llibre\.step-quiz\.net\/([\w-]+)\.html#ud(\d+)-(\d+)$/.exec(r.h);
+    if (!m) return true;
+    const ll = llibres[m[1]] = llibres[m[1]] || JSON.parse(fs.readFileSync(path.join(arrel, 'tools/llibre', m[1] + '.json'), 'utf8'));
+    const u = ll.units.find(x => x.num === Number(m[2])), a = u && u.activities.find(x => x.num === Number(m[3]));
+    return !a || !r.t.endsWith(`${m[2]}.${m[3]}, ${a.title}`);
+  });
+  comprova('els enllaços «Per repassar» porten a activitats que són al llibre', !dolents.length, dolents.map(r => r.h).join());
+  comprova('la clau diu on repassar cada pregunta, i un grup només ho diu un cop',
+    (F.clau(estat(1), banc, sp).match(/Per repassar/g) || []).length === 1 &&
+    (F.clau(estat(2), banc, sp).match(/Per repassar/g) || []).length === 1);
+
+  /* ----------------------------------------------------------- promocions */
+  const prom = window.PROMOCIONS.promocions;
+  comprova('les promocions només parlen de continguts del mapa, amb estats coneguts',
+    prom.length > 0 && prom.every(p => /^\d{4}-\d{2}$/.test(p.id) &&
+      Object.entries(p.sabers).every(([id, e]) => sp[id] && ['no', 'part', 'sense'].includes(e))));
+}
 comprova('divisibilitat de 1r i 2n no té nombres negatius',
   ['1eso-num-divisibilitat', '2eso-num-divisibilitat'].every(id =>
     sp[id].items.every(x => !/[−-]\s*\d/.test(banc[x].enunciat))));

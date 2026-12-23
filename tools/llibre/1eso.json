@@ -1,0 +1,358 @@
+{
+ "label": "1r ESO",
+ "prefix": "1eso",
+ "units": [
+  {
+   "num": 1,
+   "title": "Nombres naturals: comptar, escriure i ordenar",
+   "activities": [
+    {
+     "num": 1,
+     "title": "D'on venen els nombres?"
+    },
+    {
+     "num": 2,
+     "title": "Les taules, per fi enteses"
+    },
+    {
+     "num": 3,
+     "title": "Multiplicar nombres grans"
+    },
+    {
+     "num": 4,
+     "title": "Les propietats que fan fàcil el càlcul"
+    },
+    {
+     "num": 5,
+     "title": "Potències, la drecera de multiplicar"
+    },
+    {
+     "num": 6,
+     "title": "L'ordre de les operacions"
+    },
+    {
+     "num": 7,
+     "title": "Enfonsar la flota"
+    },
+    {
+     "num": 8,
+     "title": "Repàs de l'examen de la unitat 1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Divisibilitat: l'ADN dels nombres",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Primer contacte amb la divisibilitat"
+    },
+    {
+     "num": 2,
+     "title": "El camí del nombre"
+    },
+    {
+     "num": 3,
+     "title": "L'ADN dels nombres"
+    },
+    {
+     "num": 4,
+     "title": "Repartint! i Curses a Mathland!"
+    },
+    {
+     "num": 5,
+     "title": "Criteris, MCD i mcm amb factorització"
+    },
+    {
+     "num": 6,
+     "title": "La successió de Fibonacci"
+    },
+    {
+     "num": 7,
+     "title": "El garbell d'Eratòstenes"
+    },
+    {
+     "num": 8,
+     "title": "El triangle de Tartaglia"
+    },
+    {
+     "num": 9,
+     "title": "El projecte final: caçadors de patrons"
+    },
+    {
+     "num": 10,
+     "title": "Repàs de l'examen de la unitat 2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Com és de gran Gaza?",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Primer contacte"
+    },
+    {
+     "num": 2,
+     "title": "Què és més gran?"
+    },
+    {
+     "num": 3,
+     "title": "La història del metre i del quilòmetre"
+    },
+    {
+     "num": 4,
+     "title": "Com podem mesurar àrees?"
+    },
+    {
+     "num": 5,
+     "title": "Sumem àrees irregulars usant fraccions"
+    },
+    {
+     "num": 6,
+     "title": "Fraccions equivalents"
+    },
+    {
+     "num": 7,
+     "title": "Suma i resta de fraccions"
+    },
+    {
+     "num": 8,
+     "title": "Quants km² mesura Barcelona?"
+    },
+    {
+     "num": 9,
+     "title": "Com és de gran Gaza?"
+    },
+    {
+     "num": 10,
+     "title": "Repàs de l'examen de la unitat 3"
+    },
+    {
+     "num": 11,
+     "title": "Coavaluació i autoavaluació"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "És gran l'ou del kiwi?",
+   "activities": [
+    {
+     "num": 1,
+     "title": "És gran o petit?"
+    },
+    {
+     "num": 2,
+     "title": "De dobles o de triples"
+    },
+    {
+     "num": 3,
+     "title": "Fracció d'un nombre"
+    },
+    {
+     "num": 4,
+     "title": "Fracció d'una fracció"
+    },
+    {
+     "num": 5,
+     "title": "Multipliquem fraccions"
+    },
+    {
+     "num": 6,
+     "title": "Dividim fraccions"
+    },
+    {
+     "num": 7,
+     "title": "Percentatges"
+    },
+    {
+     "num": 8,
+     "title": "Quin percentatge del kiwi és l'ou?"
+    },
+    {
+     "num": 9,
+     "title": "Dibuixem monstres!"
+    },
+    {
+     "num": 10,
+     "title": "Projecte final: quin percentatge ocupa?"
+    },
+    {
+     "num": 11,
+     "title": "Repàs de l'examen de la unitat 4"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Decimals i arrel quadrada",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Què en sabem?"
+    },
+    {
+     "num": 2,
+     "title": "Els decimals"
+    },
+    {
+     "num": 3,
+     "title": "Operacions amb decimals"
+    },
+    {
+     "num": 4,
+     "title": "De la fracció al decimal"
+    },
+    {
+     "num": 5,
+     "title": "Quadrats perfectes i arrel quadrada"
+    },
+    {
+     "num": 6,
+     "title": "El mapa dels nombres"
+    },
+    {
+     "num": 7,
+     "title": "Projecte: quantes rajoles per a l'aula?"
+    },
+    {
+     "num": 8,
+     "title": "Repàs de l'examen de la unitat 5"
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Sentit espacial: el món en formes",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Fotomàtiques"
+    },
+    {
+     "num": 2,
+     "title": "Les peces bàsiques de la geometria"
+    },
+    {
+     "num": 3,
+     "title": "Angles"
+    },
+    {
+     "num": 4,
+     "title": "Polígons"
+    },
+    {
+     "num": 5,
+     "title": "Triangles"
+    },
+    {
+     "num": 6,
+     "title": "Laboratori de conjectures amb GeoGebra"
+    },
+    {
+     "num": 7,
+     "title": "El mural de la geometria"
+    },
+    {
+     "num": 8,
+     "title": "Preparem les Fotomàtiques"
+    },
+    {
+     "num": 9,
+     "title": "Presentem les Fotomàtiques"
+    },
+    {
+     "num": 10,
+     "title": "Repàs de l'examen de la unitat 6"
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "title": "El sentit de la mesura",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Què és mesurar? Magnituds i unitats"
+    },
+    {
+     "num": 2,
+     "title": "Longitud, massa i capacitat"
+    },
+    {
+     "num": 3,
+     "title": "La superfície i el metre quadrat"
+    },
+    {
+     "num": 4,
+     "title": "Les escales: plànols i mapes"
+    },
+    {
+     "num": 5,
+     "title": "Perímetres"
+    },
+    {
+     "num": 6,
+     "title": "La circumferència i el nombre pi"
+    },
+    {
+     "num": 7,
+     "title": "Àrees de figures planes"
+    },
+    {
+     "num": 8,
+     "title": "L'àrea del cercle i les figures compostes"
+    },
+    {
+     "num": 9,
+     "title": "El mapa de la mesura i les Fotomàtiques"
+    },
+    {
+     "num": 10,
+     "title": "Projecte: mesurem el pati"
+    },
+    {
+     "num": 11,
+     "title": "Repàs de l'examen de la unitat 7"
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "title": "Patrons i llenguatge algebraic",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Què hi veiem? Patrons a l'entorn"
+    },
+    {
+     "num": 2,
+     "title": "Patrons numèrics i geomètrics"
+    },
+    {
+     "num": 3,
+     "title": "De la paraula al símbol: variable i expressió"
+    },
+    {
+     "num": 4,
+     "title": "El terme general d'un patró"
+    },
+    {
+     "num": 5,
+     "title": "Interpretar gràfics i taules de la vida real"
+    },
+    {
+     "num": 6,
+     "title": "El mapa de tot el curs"
+    },
+    {
+     "num": 7,
+     "title": "El dossier i el tancament del curs"
+    }
+   ]
+  }
+ ]
+}

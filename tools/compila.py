@@ -29,7 +29,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mapa_curricular import (CURSOS, SENTITS, BOGDAN, VETOS, VETOS_CONSIGNA,  # noqa: E402
-                             EXCLOSOS, BLOCS_DE_FRACCIONS, BLOCS_D_ARRELS)
+                             VETOS_ITEM, EXCLOSOS, BLOCS_DE_FRACCIONS, BLOCS_D_ARRELS,
+                             PER_REPASSAR, WEB_LLIBRE, CURS_CURT)
 
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -274,7 +275,7 @@ def llibre_de_curs(c, ruta_llibre, avisos):
     Títols de les unitats i activitats d'un curs, per a les referències al
     llibre. Surten de `contingut/<curs>/course.json` del repositori `llibre`
     o, si no hi és (4t d'ESO Aplicades viu a Overleaf), de la instantània
-    `tools/llibre/<curs>.json`, que fa `tools/llibre_des_de_tex.py`.
+    `tools/llibre/<curs>.json`, que fa `tools/llibre_des_del_web.py`.
     """
     ruta = os.path.join(ruta_llibre or "", "contingut", c, "course.json")
     instantania = os.path.join(ARREL, "tools", "llibre", c + ".json")
@@ -338,7 +339,8 @@ def repas_de_les_fonts(ruta_repas, ruta_llibre):
                                     for patro, sabers_veto in VETOS) or \
                             any(s["id"] in sabers_veto and re.search(
                                 patro, it.get("encapcalament", "") + " " + it["enunciat"])
-                                for patro, sabers_veto in VETOS_CONSIGNA)
+                                for patro, sabers_veto in VETOS_CONSIGNA) or \
+                            f"f{full}-{it['id']}" in VETOS_ITEM.get(s["id"], {})
                         if vetat:
                             vetats[s["id"]] = vetats.get(s["id"], 0) + 1
                             continue
@@ -407,6 +409,7 @@ def repas_compilat(sortida, avisa=True):
         for s in c["sabers"]:
             if s["id"] in spec_de:
                 per_saber[s["id"]] = [g for g in s["items"] if g in items
+                                      and g not in VETOS_ITEM.get(s["id"], {})
                                       and encaixa(items[g], spec_de[s["id"]])]
             else:
                 per_saber[s["id"]] = [g for g in s["items"] if g in items]
@@ -425,6 +428,12 @@ def repas_compilat(sortida, avisa=True):
             llibre = json.load(f).get("llibre", {})
     else:   # mapa.js d'abans, que encara el portava
         llibre = mapa.get("llibre", {})
+    # Els títols del llibre surten de les instantànies de tools/llibre/, que es
+    # refan amb `tools/llibre_des_del_web.py` quan el llibre canvia.
+    for c in cursos_de_llibre():
+        d = llibre_de_curs(c, None, avisos)
+        if d:
+            llibre[c] = d
     return {"items": items, "per_saber": per_saber, "llibre": llibre,
             "vetats": {}, "avisos": avisos}
 
@@ -470,6 +479,25 @@ def repas_afegint(ruta_repas, sortida):
                 llibre[c] = d
     return {"items": items, "per_saber": per_saber, "llibre": llibre,
             "vetats": fonts["vetats"], "avisos": avisos}
+
+
+def per_repassar(saber, llibre):
+    """
+    Les línies «Per repassar» d'un saber: [{"t": "3r, 5.5, Equacions de 1r grau",
+    "h": "https://…/3eso.html#ud5-5"}]. Atura la compilació si una activitat
+    ja no és al llibre: val més això que enviar l'alumne a una altra pàgina.
+    """
+    out = []
+    for (c, u, a) in PER_REPASSAR.get(saber, []):
+        titol = next((x["title"] for un in llibre.get(c, {}).get("units", []) if un["num"] == u
+                      for x in un["activities"] if x["num"] == a), None)
+        if titol is None:
+            raise SystemExit(f"PER_REPASSAR: {saber} apunta a {c} {u}.{a}, que no és al llibre. "
+                             "Corregeix-ho a tools/mapa_curricular.py (o refés les instantànies "
+                             "amb tools/llibre_des_del_web.py).")
+        out.append({"t": f"{CURS_CURT[c]}, {u}.{a}, {titol}",
+                    "h": f"{WEB_LLIBRE}/{c}.html#ud{u}-{a}"})
+    return out
 
 
 def ordre_item(it):
@@ -603,6 +631,7 @@ def compila(repas, sortida):
                 "sentitTitol": SENTITS[s["sentit"]],
                 "hores": s["hores"],
                 "detall": s["detall"],
+                "repassa": per_repassar(s["id"], repas["llibre"]),
                 "items": ids,
                 "perNivell": [per_niv[1], per_niv[2], per_niv[3]],
             })

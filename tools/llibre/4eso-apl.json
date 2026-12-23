@@ -1,5 +1,5 @@
 {
- "label": "4t ESO A",
+ "label": "4t ESO Aplicades",
  "prefix": "4eso-apl",
  "units": [
   {
@@ -212,7 +212,7 @@
   },
   {
    "num": 7,
-   "title": "Funcions: llegim gràfics",
+   "title": "Funcions: llegir i interpretar gràfics",
    "activities": [
     {
      "num": 1,
@@ -314,7 +314,7 @@
   },
   {
    "num": 10,
-   "title": "Sistemes d'equacions i inequacions",
+   "title": "Sistemes d'equacions",
    "activities": [
     {
      "num": 1,
@@ -348,7 +348,7 @@
   },
   {
    "num": 11,
-   "title": "Idea de polinomi",
+   "title": "Polinomis: la idea",
    "activities": [
     {
      "num": 1,

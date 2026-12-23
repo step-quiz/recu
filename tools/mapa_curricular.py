@@ -14,8 +14,12 @@ Cada saber declara d'on surten les preguntes:
     bogdan: [nom-de-fitxer-sense-extensio]
 
 'repas' alimenta l'examen. 'llibre' i 'bogdan' són referències per al
-professor (unitats i activitats d'on surt cada saber): no generen preguntes
-i l'eina ja no les mostra.
+professor (unitats i activitats d'on surt cada saber): no generen preguntes.
+
+PER_REPASSAR (al final) diu, per a cada saber, quines activitats del llibre
+són les millors per repassar-lo. Surten al full de correcció («Per repassar:
+3r, 5.5, Equacions de 1r grau»). Si el llibre es renumera, s'ha de repassar:
+`tools/tests.js` falla si alguna activitat ja no existeix.
 """
 
 SENTITS = {
@@ -98,24 +102,24 @@ SABERS_1ESO = [
     dict(id="1eso-mes-magnituds", sentit="mesura", titol="Magnituds i unitats", hores=2,
          detall="Mesures de longitud, massa i capacitat. Mesures de superfície.",
          repas=[],
-         llibre=[("1eso", 3, [3])], bogdan=[]),
+         llibre=[("1eso", 7, [1, 2, 3])], bogdan=[]),
 
     dict(id="1eso-mes-escala", sentit="mesura", titol="Escala", hores=2,
          detall="Escales en un plànol i en un mapa. Tria adequada de l'escala.",
          repas=[(8, "escales", None), (8, "escales_calcul", [285, 286, 287, 288])],
-         llibre=[("2eso", 5, [3])], bogdan=["semblanca"]),
+         llibre=[("1eso", 7, [4])], bogdan=["semblanca"]),
 
     dict(id="1eso-mes-perimetres", sentit="mesura", titol="Càlcul de perímetres", hores=6,
          detall="Perímetre del quadrat, del rectangle i del polígon regular. "
                 "Perímetre de la circumferència.",
          repas=[(7, "triangles", [126])],
-         llibre=[("2eso", 5, [2])], bogdan=["geometria"]),
+         llibre=[("1eso", 7, [5, 6])], bogdan=["geometria"]),
 
     dict(id="1eso-mes-arees", sentit="mesura", titol="Càlcul d'àrees", hores=6,
          detall="Visualització d'un metre quadrat. Àrea del quadrat, rectangle i "
                 "triangle. Àrea del cercle. Àrea de figures descomponibles.",
          repas=[(7, "arees_poli", [140, 141, 143, 144, 145])],
-         llibre=[("1eso", 3, [4, 5, 8, 9])], bogdan=["geometria"]),
+         llibre=[("1eso", 7, [7, 8]), ("1eso", 3, [4, 5, 8, 9])], bogdan=["geometria"]),
 
     dict(id="1eso-mes-angles", sentit="mesura", titol="Angles (mesura i càlcul)", hores=12,
          detall="Càlcul d'angles amb el transportador. Classificació. Angles "
@@ -127,13 +131,13 @@ SABERS_1ESO = [
          detall="Traduir al llenguatge algebraic un enunciat (edat d'aquí 5 anys, "
                 "perímetre d'un quadrat de costat x, etc.).",
          repas=[],
-         llibre=[("2eso", 4, [2])], bogdan=["algebra"]),
+         llibre=[("1eso", 8, [3])], bogdan=["algebra"]),
 
     dict(id="1eso-alg-grafics", sentit="algebraic", titol="Gràfics i taules", hores=3,
          detall="Interpretació de gràfics i taules. Buidat de dades i deducció de "
                 "patrons a partir d'informació gràfica o de taules.",
          repas=[(11, "frequencies", [220, 226]), (11, "grafics", [227, 230, 231])],
-         llibre=[("2eso", 6, [2])], bogdan=[]),
+         llibre=[("1eso", 8, [5])], bogdan=[]),
 ]
 
 # ---------------------------------------------------------------- 2n d'ESO
@@ -177,7 +181,7 @@ SABERS_2ESO = [
          detall="Vocabulari al pla i a l'espai: vèrtex, aresta, cara, poliedre, cos "
                 "de revolució.",
          repas=[],
-         llibre=[("2eso", 5, [1, 6])], bogdan=["geometria"]),
+         llibre=[("2eso", 5, [1, 7])], bogdan=["geometria"]),
 
     dict(id="2eso-esp-poligons", sentit="espacial", titol="Polígons", hores=4,
          detall="Triangles: classificació segons angles i costats. Quadrilàters: "
@@ -193,23 +197,23 @@ SABERS_2ESO = [
          repas=[(7, "triangles", [121, 123, 124, 125, 128, 129]),
                 (7, "arees_pit", None),
                 (7, "problemes", [146, 147, 148, 149, 150, 151])],
-         llibre=[("2eso", 5, [4, 5])], bogdan=["geometria", "semblanca"]),
+         llibre=[("2eso", 5, [4, 6])], bogdan=["geometria", "semblanca"]),
 
     dict(id="2eso-esp-circumferencia", sentit="espacial", titol="Circumferència i cercle", hores=3,
          detall="Radi, diàmetre, arc. Circumferència i polígon regular inscrit.",
          repas=[(7, "triangles", [129]), (7, "arees_poli", [144])],
-         llibre=[("2eso", 5, [2])], bogdan=["geometria"]),
+         llibre=[("2eso", 5, [6])], bogdan=["geometria"]),
 
     dict(id="2eso-esp-poliedres", sentit="espacial", titol="Poliedres", hores=3,
          detall="Desenvolupament pla. Fórmula d'Euler. Poliedres regulars: tetraedre, "
                 "cub, octaedre, dodecaedre, icosaedre.",
          repas=[(9, "prismes", None), (9, "piramides", None)],
-         llibre=[("2eso", 5, [6, 7])], bogdan=["geometria"]),
+         llibre=[("2eso", 5, [7, 8])], bogdan=["geometria"]),
 
     dict(id="2eso-esp-revolucio", sentit="espacial", titol="Cossos de revolució", hores=3,
          detall="Cilindre, con i esfera. Base, altura i generatriu. Desenvolupament pla.",
          repas=[(9, "cossos_rodons", None)],
-         llibre=[("2eso", 5, [8])], bogdan=["geometria"]),
+         llibre=[("2eso", 5, [9])], bogdan=["geometria"]),
 
     dict(id="2eso-mes-arees", sentit="mesura", titol="Perímetres i àrees al pla", hores=4,
          detall="Perímetre d'un polígon i d'una circumferència. Àrea del quadrat, "
@@ -221,7 +225,7 @@ SABERS_2ESO = [
          detall="Construcció d'un metre cúbic. Àrea de les cares i volum del cub, "
                 "ortoedre, piràmide, cilindre i con.",
          repas=[(9, "volums_aplicacions", None)],
-         llibre=[("2eso", 5, [9, 12])], bogdan=["geometria"]),
+         llibre=[("2eso", 5, [10, 13])], bogdan=["geometria"]),
 
     dict(id="2eso-alg-placartesia", sentit="algebraic", titol="El pla cartesià", hores=3,
          detall="Coordenades d'un punt, eixos, origen. Representació de punts als "
@@ -274,65 +278,65 @@ SABERS_3ESO = [
                 "exponent natural. Potència amb exponent negatiu i amb exponent zero.",
          repas=[(1, "enters", None), (2, "basiques", None),
                 (2, "negatiu", None), (2, "combinades", None)],
-         llibre=[("3eso", 1, None)], bogdan=["nombres-reals"]),
+         llibre=[("3eso", 1, [1, 2, 3])], bogdan=["nombres-reals"]),
 
     dict(id="3eso-num-cientifica", sentit="numeric", titol="Notació científica", hores=3,
          detall="Potències de base 10 amb exponent positiu o negatiu. Aproximar "
                 "nombres i expressar-los en notació científica. Multiplicar i dividir "
                 "en notació científica.",
          repas=[],
-         llibre=[("3eso", 2, None)], bogdan=["nombres-reals"]),
+         llibre=[("3eso", 1, [4, 5])], bogdan=["nombres-reals"]),
 
     dict(id="3eso-esp-semblanca", sentit="espacial", titol="Semblança i teorema de Tales", hores=6,
          detall="Teorema de Tales. Triangles en posició de Tales. Triangles semblants. "
                 "Resolució de problemes emprant semblança. Figures semblants i raó de "
                 "semblança.",
          repas=[(8, "tales", None), (8, "semblanca", None), (8, "aplicacions", None)],
-         llibre=[("3eso", 6, None)], bogdan=["semblanca"]),
+         llibre=[("3eso", 3, [1, 2, 3])], bogdan=["semblanca"]),
 
     dict(id="3eso-esp-moviments", sentit="espacial", titol="Moviments al pla", hores=9,
          detall="Mòdul, direcció i sentit d'un vector lliure. Coordenades d'un vector. "
                 "Translació, gir, simetria axial i simetria central.",
          repas=[],
-         llibre=[("3eso", 7, None)], bogdan=["vectors"]),
+         llibre=[("3eso", 4, None)], bogdan=["vectors"]),
 
     dict(id="3eso-mes-semblanca", sentit="mesura", titol="Perímetres i àrees de figures semblants", hores=3,
          detall="Càlcul de perímetres i àrees de figures semblants. Raó entre "
                 "perímetres i raó entre àrees de figures semblants.",
          repas=[(8, "semblanca_arees", None)],
-         llibre=[("3eso", 6, None)], bogdan=["semblanca"]),
+         llibre=[("3eso", 3, [4, 5])], bogdan=["semblanca"]),
 
     dict(id="3eso-alg-lineal", sentit="algebraic", titol="Funció lineal i funció afí", hores=6,
          detall="Representació de y=mx i y=mx+n. Pendent i ordenada a l'origen. "
                 "Rectes paral·leles. Equació de la recta per dos punts o per pendent "
                 "i un punt.",
          repas=[(10, "funcions_lineals", None), (10, "rectes_produccio", None)],
-         llibre=[("3eso", 4, None)], bogdan=["funcions"]),
+         llibre=[("3eso", 6, [3, 4, 5])], bogdan=["funcions"]),
 
     dict(id="3eso-alg-llenguatge", sentit="algebraic", titol="Llenguatge algebraic", hores=2,
          detall="Traducció al llenguatge algebraic d'un enunciat. Vocabulari: equació, "
                 "identitat, grau, membres, termes, incògnita, aïllar. Comprovar la solució.",
          repas=[(5, "problemes", None)],
-         llibre=[("3eso", 3, None)], bogdan=["algebra"]),
+         llibre=[("3eso", 5, [1, 2])], bogdan=["algebra"]),
 
     dict(id="3eso-alg-equacions", sentit="algebraic", titol="Equació de 1r grau", hores=8,
          detall="ax+b=c. Resolució agrupant termes, aplicant la propietat distributiva "
                 "i manipulant denominadors.",
          repas=[(5, "primer_grau", None)],
-         llibre=[("3eso", 3, None)], bogdan=["equacions-1r2n-grau"]),
+         llibre=[("3eso", 5, [5, 6])], bogdan=["equacions-1r2n-grau"]),
 
     dict(id="3eso-alg-sistemes", sentit="algebraic", titol="Sistemes d'equacions de 1r grau", hores=8,
          detall="Resolució gràfica. Nombre de solucions i punts en comú de dues rectes. "
                 "Mètode de substitució.",
          repas=[(5, "sistemes", None)],
-         llibre=[("3eso", 5, None)], bogdan=["sistemes-2x2"]),
+         llibre=[("3eso", 5, [7, 8, 9])], bogdan=["sistemes-2x2"]),
 
     dict(id="3eso-alg-funcions", sentit="algebraic", titol="Estudi d'una funció", hores=12,
          detall="Definició de funció i exemples de no funció. Variable independent i "
                 "dependent. Text, taula, gràfica i fórmula. Domini. Creixement i "
                 "decreixement. Màxims i mínims. Punts de tall amb els eixos.",
          repas=[(10, "concepte_funcio", None)],
-         llibre=[("3eso", 4, None)], bogdan=["funcions"]),
+         llibre=[("3eso", 6, [1, 2, 6, 7])], bogdan=["funcions"]),
 
     dict(id="3eso-est-aleatoris", sentit="estocastic", titol="Experiments aleatoris", hores=15,
          detall="Espai mostral. Esdeveniment elemental, segur, impossible i contrari. "
@@ -340,7 +344,7 @@ SABERS_3ESO = [
                 "esdeveniment. Regla de Laplace.",
          repas=[(12, "espais_mostrals", None), (12, "combinatoria", None),
                 (12, "laplace", None), (12, "esdeveniments", None)],
-         llibre=[("3eso", 8, None)], bogdan=[]),
+         llibre=[("3eso", 2, None)], bogdan=[]),
 ]
 
 # ------------------------------------------------- 4t d'ESO · Aplicades (A)
@@ -497,7 +501,7 @@ SABERS_4ESO_ACA = [
     dict(id="4eso-aca-alg-inequacions", sentit="algebraic", titol="Inequacions de 1r grau", hores=4,
          detall="Inequacions de 1r grau amb una incògnita. Solució en forma de desigualtat "
                 "i d'interval. Problemes que porten a una inequació.",
-         repas=[], llibre=[], bogdan=[]),
+         repas=[], llibre=[("4eso", 4, [5])], bogdan=[]),
 
     dict(id="4eso-aca-alg-quadratica", sentit="algebraic", titol="Funció quadràtica", hores=8,
          detall="y=ax²; y=ax²+c. Punts de tall amb els eixos de y=ax²+bx+c. Vocabulari "
@@ -568,6 +572,50 @@ VETOS = [
     (r"[−-]\s*\d", ["1eso-num-divisibilitat", "2eso-num-divisibilitat"]),
 ]
 
+# Vetos per ítem: un exercici concret del banc que, en un saber concret, demana
+# una cosa que aquell curs encara no ha fet. L'ítem continua al banc per als
+# altres sabers. A diferència dels VETOS per patró, també s'apliquen amb
+# `--nomes-propis` (treure és estrènyer i no calen les fonts).
+#   {saber: {id de l'ítem: per què}}
+VETOS_ITEM = {
+    "1eso-num-naturals": {
+        **dict.fromkeys(["f2-35d", "f2-35e", "f2-43b", "f2-43c", "f2-43d", "f2-43e", "f2-43f"],
+                        "potències de base negativa o fraccionària (2n)"),
+    },
+    "1eso-num-fraccions": {
+        **dict.fromkeys(["f1-22a", "f1-22b", "f1-22c", "f1-22d", "f1-22e", "f1-22f"],
+                        "nombres negatius (2n)"),
+    },
+    "1eso-esp-poligons": {
+        **dict.fromkeys(["f7-127a", "f7-127b", "f7-127c"],
+                        "l'apotema demana el teorema de Pitàgores (2n)"),
+    },
+    "1eso-esp-triangles": {
+        **dict.fromkeys(["f7-122"],
+                        "classificar pels costats demana el teorema de Pitàgores (2n)"),
+    },
+    "1eso-mes-arees": {
+        **dict.fromkeys(["f7-141a", "f7-141b", "f7-143c"],
+                        "l'apotema o l'altura demanen el teorema de Pitàgores (2n)"),
+        **dict.fromkeys(["f7-140b"],
+                        "l'alçada és una arrel no exacta"),
+    },
+    "2eso-num-potencies": {
+        **dict.fromkeys(["f2-42a", "f2-42b", "f2-42c", "f2-42d", "f2-42e", "f2-42f"],
+                        "exponents negatius (3r)"),
+    },
+    "2eso-alg-placartesia": {
+        **dict.fromkeys(["f10-201a", "f10-201b", "f10-201c", "f10-201d", "f10-202a", "f10-202b", "f10-202c", "f10-202d"],
+                        "imatges d'una funció donada per la fórmula (3r)"),
+        **dict.fromkeys(["f10-203a", "f10-203b", "f10-203c", "f10-203d"],
+                        "domini i recorregut (3r)"),
+    },
+    "2eso-alg-proporcionalitat": {
+        **dict.fromkeys(["f10-207a", "f10-207b", "f10-207c", "f10-207d", "f10-208a", "f10-208b", "f10-208c", "f10-208d", "f10-208e", "f10-208f"],
+                        "funció afí: pendent i creixement (3r)"),
+    },
+}
+
 # Vetos que miren també l'encapçalament (la consigna), no només l'enunciat.
 # A Aplicades la dispersió és el recorregut i la desviació mitjana: la variància
 # i la desviació típica queden fora del currículum (índex de 4eso-apl, §9).
@@ -630,3 +678,91 @@ BOGDAN = {
     "trigonometria": "Trigonometria",
     "vectors": "Vectors",
 }
+
+# ---------------------------------------------------------------------------
+# «Per repassar»: les activitats del llibre que surten al full de correcció,
+# sota de cada pregunta. (curs del llibre, unitat, activitat), d'una a tres
+# per saber, de la més directa a la que hi ajuda. Els cursos són els del
+# LLIBRE: 4t Matemàtiques B (`4eso-aca` aquí) és el llibre `4eso`.
+# La comprensió lectora no en té: és a totes les unitats.
+PER_REPASSAR = {
+    "1eso-num-naturals": [("1eso", 1, 6), ("1eso", 1, 5)],
+    "1eso-num-divisibilitat": [("1eso", 2, 5), ("1eso", 2, 3)],
+    "1eso-num-decimals": [("1eso", 5, 2), ("1eso", 5, 3)],
+    "1eso-num-fraccions": [("1eso", 3, 6), ("1eso", 3, 7), ("1eso", 4, 3)],
+    "1eso-num-fracdec": [("1eso", 5, 4)],
+    "1eso-num-arrel": [("1eso", 5, 5)],
+    "1eso-esp-elements": [("1eso", 6, 2)],
+    "1eso-esp-angles": [("1eso", 6, 3)],
+    "1eso-esp-poligons": [("1eso", 6, 4)],
+    "1eso-esp-triangles": [("1eso", 6, 5)],
+    "1eso-mes-magnituds": [("1eso", 7, 2), ("1eso", 7, 3)],
+    "1eso-mes-escala": [("1eso", 7, 4)],
+    "1eso-mes-perimetres": [("1eso", 7, 5), ("1eso", 7, 6)],
+    "1eso-mes-arees": [("1eso", 7, 7), ("1eso", 7, 8)],
+    "1eso-mes-angles": [("1eso", 6, 3), ("1eso", 6, 5)],
+    "1eso-alg-llenguatge": [("1eso", 8, 3)],
+    "1eso-alg-grafics": [("1eso", 8, 5)],
+
+    "2eso-num-divisibilitat": [("2eso", 1, 3), ("2eso", 1, 4)],
+    "2eso-num-fraccions": [("2eso", 1, 8), ("2eso", 1, 9)],
+    "2eso-num-percentatges": [("2eso", 2, 3)],
+    "2eso-num-enters": [("2eso", 1, 6), ("2eso", 1, 7)],
+    "2eso-num-potencies": [("2eso", 1, 10)],
+    "2eso-esp-vocabulari": [("2eso", 5, 7), ("2eso", 5, 1)],
+    "2eso-esp-poligons": [("2eso", 5, 2)],
+    "2eso-esp-triangles": [("2eso", 5, 4), ("2eso", 5, 6)],
+    "2eso-esp-circumferencia": [("2eso", 5, 6)],
+    "2eso-esp-poliedres": [("2eso", 5, 7), ("2eso", 5, 8)],
+    "2eso-esp-revolucio": [("2eso", 5, 9)],
+    "2eso-mes-arees": [("2eso", 5, 2)],
+    "2eso-mes-volums": [("2eso", 5, 10)],
+    "2eso-alg-placartesia": [("2eso", 3, 2)],
+    "2eso-alg-proporcionalitat": [("2eso", 2, 2), ("2eso", 3, 3)],
+    "2eso-alg-llenguatge": [("2eso", 4, 2), ("2eso", 4, 3)],
+    "2eso-alg-equacions": [("2eso", 4, 4), ("2eso", 4, 5), ("2eso", 4, 7)],
+    "2eso-est-variables": [("2eso", 6, 1), ("2eso", 6, 2)],
+    "2eso-est-centralitzacio": [("2eso", 6, 3)],
+
+    "3eso-num-enters": [("3eso", 1, 2), ("3eso", 1, 3)],
+    "3eso-num-cientifica": [("3eso", 1, 4), ("3eso", 1, 5)],
+    "3eso-esp-semblanca": [("3eso", 3, 2), ("3eso", 3, 3)],
+    "3eso-esp-moviments": [("3eso", 4, 2), ("3eso", 4, 3)],
+    "3eso-mes-semblanca": [("3eso", 3, 5)],
+    "3eso-alg-lineal": [("3eso", 6, 3), ("3eso", 6, 4)],
+    "3eso-alg-llenguatge": [("3eso", 5, 1)],
+    "3eso-alg-equacions": [("3eso", 5, 5)],
+    "3eso-alg-sistemes": [("3eso", 5, 8), ("3eso", 5, 9)],
+    "3eso-alg-funcions": [("3eso", 6, 2), ("3eso", 6, 7)],
+    "3eso-est-aleatoris": [("3eso", 2, 5), ("3eso", 2, 3)],
+
+    "4eso-apl-num-reals": [("4eso-apl", 1, 5), ("4eso-apl", 1, 2)],
+    "4eso-apl-num-percentatge": [("4eso-apl", 2, 2), ("4eso-apl", 2, 3), ("4eso-apl", 2, 5)],
+    "4eso-apl-esp-repas": [("4eso-apl", 4, 3), ("4eso-apl", 4, 2)],
+    "4eso-apl-alg-llenguatge": [("4eso-apl", 5, 3), ("4eso-apl", 11, 1)],
+    "4eso-apl-alg-equacio2": [("4eso-apl", 5, 2), ("4eso-apl", 5, 3)],
+    "4eso-apl-alg-inequacions": [("4eso-apl", 10, 5)],
+    "4eso-apl-alg-quadratica": [("4eso-apl", 6, 2), ("4eso-apl", 6, 4)],
+    "4eso-apl-alg-inversa": [("4eso-apl", 3, 2), ("4eso-apl", 7, 2)],
+    "4eso-apl-alg-exponencial": [("4eso-apl", 7, 3)],
+    "4eso-apl-est-variable": [("4eso-apl", 8, 3), ("4eso-apl", 8, 4)],
+    "4eso-apl-est-combinatoria": [("4eso-apl", 9, 2)],
+    "4eso-apl-est-probabilitat": [("4eso-apl", 9, 3), ("4eso-apl", 9, 4)],
+
+    "4eso-aca-num-reals": [("4eso", 1, 2), ("4eso", 1, 4)],
+    "4eso-aca-num-logaritmes": [("4eso", 6, 4)],
+    "4eso-aca-num-percentatge": [("4eso", 2, 2), ("4eso", 2, 3)],
+    "4eso-aca-esp-repas": [("4eso", 7, 1)],
+    "4eso-aca-mes-trigonometria": [("4eso", 7, 2), ("4eso", 7, 4), ("4eso", 7, 5)],
+    "4eso-aca-alg-llenguatge": [("4eso", 3, 3), ("4eso", 3, 4)],
+    "4eso-aca-alg-equacio2": [("4eso", 4, 2), ("4eso", 4, 3)],
+    "4eso-aca-alg-inequacions": [("4eso", 4, 5)],
+    "4eso-aca-alg-quadratica": [("4eso", 5, 4), ("4eso", 5, 5)],
+    "4eso-aca-alg-inversa": [("4eso", 6, 2)],
+    "4eso-aca-alg-exponencial": [("4eso", 6, 3), ("4eso", 6, 5)],
+    "4eso-aca-est-variable": [("4eso", 9, 2), ("4eso", 9, 3)],
+    "4eso-aca-est-combinatoria": [("4eso", 10, 2), ("4eso", 10, 3)],
+    "4eso-aca-est-probabilitat": [("4eso", 10, 4), ("4eso", 10, 5)],
+}
+WEB_LLIBRE = "https://llibre.step-quiz.net"
+CURS_CURT = {"1eso": "1r", "2eso": "2n", "3eso": "3r", "4eso-apl": "4t A", "4eso": "4t B"}

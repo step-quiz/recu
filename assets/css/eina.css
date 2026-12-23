@@ -218,6 +218,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .saber input{margin:.28rem 0 0;accent-color:var(--blau);width:1.05rem;height:1.05rem}
 .saber-cos{min-width:0}
 .saber-tit{font-size:.855rem;line-height:1.35}
+/* Continguts que la promoció triada no té fets, o només en part (Seguiment). */
+.saber.no-fet .saber-tit{color:var(--apagat)}
+.estat-prom{
+  display:inline-block;margin-left:.35rem;padding:0 .35rem;border:1px solid var(--vora-forta);
+  border-radius:9px;font-size:.68rem;line-height:1.5;color:var(--apagat);white-space:nowrap;
+}
+.promocio{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.8rem;color:var(--apagat)}
+.promocio[hidden]{display:none}
+.promocio select{
+  flex:1;min-width:0;padding:.3rem .4rem;border:1px solid var(--vora-forta);border-radius:7px;
+  background:var(--camp);color:inherit;font-size:.82rem;
+}
+.promocio-nota{margin:.35rem 0 0;font-size:.74rem;line-height:1.4;color:var(--apagat)}
+.promocio-nota[hidden]{display:none}
 
 /* --------------------------------------------------- panell de composició */
 .panell-cap{
@@ -615,6 +629,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .clau-passos li{margin-bottom:.5mm;padding-left:5mm;text-indent:-5mm}
 .clau-passos li::before{counter-increment:pas;content:counter(pas) ". ";font-weight:600}
 .clau-resposta{font-weight:700}
+.clau-repassar a{color:#1A4C9C;text-decoration:underline;text-underline-offset:1.5px}
 
 .graella{width:100%;border-collapse:collapse;font-size:12pt;margin-top:4mm;table-layout:fixed}
 .graella th:first-child{width:22mm}

@@ -350,21 +350,27 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
   await pag.waitForTimeout(400);
   const correccio = await pag.evaluate(() => ({
     files: document.querySelectorAll('.clau-taula').length,
-    /* Quatre files: «Enunciat», l'enunciat, «Solució | Passos» i el
-       contingut en dues columnes. */
+    /* Cinc files: «Enunciat», l'enunciat, «Solució | Passos», el contingut
+       en dues columnes i «Per repassar». */
     files4: [...document.querySelectorAll('.clau-taula')].map(t => [...t.rows].map(r =>
-      r.cells.length === 1 ? (r.cells[0].tagName === 'TH' ? r.cells[0].textContent : 'E')
+      r.cells.length === 1 ? (r.cells[0].tagName === 'TH' ? r.cells[0].textContent
+                                 : r.cells[0].className === 'clau-repassar' ? 'R' : 'E')
                            : r.cells[0].tagName === 'TH' ? r.cells[0].textContent + '|' + r.cells[1].textContent
                            : 'S|P').join(',')),
     enunciat: document.querySelector('.clau-enunciat').textContent.replace(/\s+/g, ' ').trim(),
+    repassa: (a => a && a.textContent + ' -> ' + a.href)(document.querySelector('.clau-repassar a')),
     peu: !!document.querySelector('.doc-peu'),
     boto: document.querySelector('#imprimeix').firstChild.textContent,
     pagines: document.querySelector('#pagines').hidden,
     subtitol: document.querySelector('.doc-cap .subtitol').textContent,
     marcador: getComputedStyle(document.querySelector('.clau-passos li'), '::before').content
   }));
-  comprova('cada pregunta, una taula: Enunciat / enunciat / Solució|Passos / contingut',
-    correccio.files4.every(f => f === 'Enunciat,E,Solució|Passos,S|P'), correccio.files4[0]);
+  comprova('cada pregunta, una taula: Enunciat / enunciat / Solució|Passos / contingut / Per repassar',
+    // Sense la cinquena: la comprensió lectora i els apartats que no són l'últim.
+    correccio.files4.every(f => /^Enunciat,E,Solució\|Passos,S\|P(,R)?$/.test(f)) && correccio.files4.some(f => /R$/.test(f)),
+    correccio.files4[0]);
+  comprova('«Per repassar» enllaça amb el web del llibre',
+    /^(1r|2n|3r|4t [AB]), \d+\.\d+, .+ -> https:\/\/llibre\.step-quiz\.net\/[\w-]+\.html#ud\d+-\d+$/.test(correccio.repassa), correccio.repassa);
   comprova('la clau copia l\'enunciat amb el número', /^1\.\S/.test(correccio.enunciat) &&
     correccio.enunciat.length > 8, correccio.enunciat);
   comprova('la correcció no porta peu', !correccio.peu);
@@ -649,6 +655,41 @@ const paginesPdf = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) 
   comprova('desfer fins al principi deixa la prova buida i Desfés desactivat',
     !(await pd.evaluate(() => document.querySelectorAll('#full .pregunta').length)) && await pd.isDisabled('#desfes'));
   await pd.close();
+
+  console.log('Promoció');
+  /* Les dades de debò canvien cada cop que es refà promocions.js: aquí se'n
+     posen unes de prova, i només es mira el comportament. */
+  const pp = await nav.newPage({ viewport: { width: 1560, height: 1000 } });
+  pp.on('pageerror', e => errors.push(e.message));
+  await pp.route('**/promocions.js', r => r.fulfill({ contentType: 'text/javascript', body:
+    'window.PROMOCIONS={"data":"2026-12-22","promocions":[{"id":"2024-28","sabers":{' +
+    '"2eso-num-percentatges":"no","2eso-num-enters":"part","2eso-est-variables":"sense","2eso-est-centralitzacio":"no"}}]};' }));
+  await pp.goto(URL_EINA);
+  await pp.waitForTimeout(300);
+  await pp.click('[data-curs="2eso"]');
+  await pp.waitForTimeout(300);
+  const marcats = () => pp.evaluate(() => [...document.querySelectorAll('[data-saber^="2eso-"]:checked')].map(x => x.dataset.saber));
+  const tots2 = (await marcats()).length;
+  await pp.selectOption('#promocio', '2024-28');
+  await pp.waitForTimeout(300);
+  const ambProm = await marcats();
+  comprova('triar una promoció desmarca el que no ha fet, i res més', ambProm.length === tots2 - 3 &&
+    !ambProm.includes('2eso-num-percentatges') && !ambProm.includes('2eso-est-variables') && ambProm.includes('2eso-num-enters'),
+    `${tots2} -> ${ambProm.length}`);
+  comprova('i en treu les preguntes', await pp.evaluate(() => window.RecuApp.estat.preguntes.every(q => q.saberId !== '2eso-num-percentatges')));
+  comprova('«Tot el curs» queda premut amb tot el que té fet', await pp.getAttribute('[data-curs="2eso"]', 'aria-pressed') === 'true');
+  comprova('un sentit sense res fet no ofereix «tots»', !(await pp.$('[data-sentit="2eso|estocastic"]')));
+  await pp.click('[data-curs="2eso"]');
+  await pp.click('[data-curs="2eso"]');
+  await pp.waitForTimeout(300);
+  comprova('«Tot el curs» no marca el que no té fet', (await marcats()).length === tots2 - 3);
+  await pp.check('[data-saber="2eso-num-percentatges"]');
+  await pp.waitForTimeout(300);
+  comprova('però el professor el pot marcar a mà', (await marcats()).includes('2eso-num-percentatges'));
+  await pp.reload();
+  await pp.waitForTimeout(300);
+  comprova('en tornar a obrir l\'eina, la promoció continua triada', await pp.inputValue('#promocio') === '2024-28');
+  await pp.close();
 
   console.log('Enllaç d\'una altra versió del banc');
   const pv = await nav.newPage({ viewport: { width: 1560, height: 1000 } });

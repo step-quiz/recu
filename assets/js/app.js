@@ -62,6 +62,8 @@
       if (!llista) return;
 
       var activa = b.getAttribute('aria-pressed') !== 'true';
+      // Amb una promoció triada, en bloc només es marca el que té fet.
+      if (activa) llista = llista.filter(function (id) { return !A.foraDePromocio(id); });
       A.marca(llista, activa);
       if (activa) {
         // Una pregunta per contingut nou, com si es marquessin un a un.
@@ -80,6 +82,7 @@
     });
 
     $('#cerca').addEventListener('input', A.pintaRail);
+    $('#promocio').addEventListener('change', function (ev) { A.triaPromocio(ev.target.value); });
 
     /* ----- la capçalera, editada damunt del full
        Mentre s'escriu no es repinta el full (el cursor saltaria a l'inici):

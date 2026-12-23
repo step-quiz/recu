@@ -59,6 +59,11 @@
   <aside class="rail">
     <div class="rail-cap">
       <input class="cerca" id="cerca" type="search" placeholder="Cerca un contingut…" aria-label="Cerca un contingut">
+      <label class="promocio" id="promocio-cont" hidden>
+        <span>Promoció</span>
+        <select id="promocio" title="Desmarca els continguts que la promoció no ha fet, segons el Seguiment de continguts"></select>
+      </label>
+      <p class="promocio-nota" id="promocio-nota" hidden></p>
     </div>
     <div id="rail-cos"></div>
   </aside>
@@ -235,6 +240,8 @@
 <script src="assets/js/generadors/1r-2n-nuclears.js"></script>
 <script src="assets/js/generadors/3r-nuclears.js"></script>
 <script src="assets/js/composa.js"></script>
+<script src="assets/js/consignes.js"></script>
+<script src="assets/js/promocions.js"></script>
 <script src="assets/js/full.js"></script>
 <!-- El controlador, en sis fitxers que comparteixen window.RecuApp.
      L'ordre importa: cada un fa servir el que han deixat els d'abans. -->

@@ -10,7 +10,7 @@ Genera dos documents des d'una sola selecció de continguts:
 | Document | Per a qui | Què porta |
 |---|---|---|
 | **Prova** | l'alumne | enunciats numerats, punts, i espai quadriculat per respondre |
-| **Full de correcció** | el professor | una taula per pregunta: «Enunciat», l'enunciat copiat i numerat com a la prova, «Solució \| Passos» i, a sota, la solució i els passos numerats 1., 2., 3.…; en una pàgina a part, la graella de puntuació (en blocs de 15 preguntes) |
+| **Full de correcció** | el professor | una taula per pregunta: «Enunciat», l'enunciat copiat i numerat com a la prova, «Solució \| Passos» i, a sota, la solució i els passos numerats 1., 2., 3.…, i «Per repassar», amb l'enllaç a les activitats del llibre d'aquell contingut; en una pàgina a part, la graella de puntuació (en blocs de 15 preguntes) |
 
 La documentació tècnica (per modificar l'eina) és al [`README.md`](README.md), en
 anglès; l'historial de canvis, al [`CHANGELOG.md`](CHANGELOG.md).
@@ -28,8 +28,10 @@ anglès; l'historial de canvis, al [`CHANGELOG.md`](CHANGELOG.md).
 1. **Marca els continguts** a la columna de l'esquerra. És el *Repartiment de
    continguts ESO 2025-26* del departament, tal com està escrit: curs → sentit →
    saber, amb una excepció: *Millora de la comprensió lectora*, que al document
-   és el primer sentit de cada curs, a la columna surt l'últim. Clicant el
-   títol del curs es marquen o desmarquen tots de cop.
+   és el primer sentit de cada curs, a la columna surt l'últim. Amb *Tot el
+   curs* es marquen o desmarquen tots de cop. Si tries la **promoció** de
+   l'alumne, no s'hi marca el que aquella promoció no ha fet (vegeu
+   [La promoció](#la-promoció)).
 2. **Ajusta la prova** a la dreta. A dalt hi ha el que es toca a cada prova:
    quantes preguntes i quin nivell. A sota, plegat: la llista de *Preguntes*,
    *Format del full*, *Preferències* i, al final de tot, *Punts, temps i
@@ -87,6 +89,40 @@ Dins d'un camp de text, `Ctrl+Z` és el desfés del navegador.
 preguntes, o si alguna pregunta ja no existeix, l'eina ho diu en un avís. El
 registre oficial d'una prova feta és el PDF desat.
 
+### La promoció
+
+El desplegable *Promoció*, a dalt de la columna de l'esquerra, fa servir el
+**Seguiment de continguts** del departament. En triar-ne una:
+
+- es desmarquen els continguts que la promoció no té fets, i se'n treuen les
+  preguntes (l'avís porta *Desfés*);
+- *Tot el curs* i *tots* ja no els marquen;
+- cada contingut diu com està: **no fet** (cap fila amb «Fet»; si només hi ha
+  «Parcial», també), **fet en part** (algunes files sí i altres no) o **sense
+  dades** (tot en blanc, en un curs que ja té files omplertes). Els que no
+  porten res estan fets, o el Seguiment no en parla.
+
+La casella no es bloqueja mai: si vols preguntar un contingut «no fet», marca'l.
+El navegador recorda la promoció triada; l'enllaç de la prova no la porta.
+
+**Posar les dades al dia.** Quan el Seguiment canviï: baixa'l de Google Sheets
+(*Fitxer → Baixa → Microsoft Excel*) i, al Codespace del repositori, arrossega
+el fitxer a l'arrel i executa:
+
+```sh
+python3 tools/promocions.py "Seguiment continguts ESO.xlsx"
+node tools/tests.js
+rm "Seguiment continguts ESO.xlsx"
+git add assets/js/promocions.js
+git commit -m "Seguiment al dia"
+git push
+```
+
+La primera ordre llegeix l'Excel i escriu `assets/js/promocions.js`; la segona
+comprova que tot quadri; la tercera esborra l'Excel, perquè els comentaris del
+Seguiment no vagin a un repositori públic. El fitxer generat només porta noms
+de continguts: cap comentari i cap dada d'alumnes.
+
 ### Els controls que no són obvis
 
 **Valors per defecte de *Punts, temps i ordre*.** Gairebé sempre es fan
@@ -132,7 +168,8 @@ no hi ha cap botó per canviar-lo. El full no canvia mai de color: és paper.
 exercici i tenen la mateixa consigna, surten com una sola pregunta amb apartats:
 «6. Resol aquestes equacions.» i a sota a), b), c), cadascun amb el seu espai de
 resposta, els seus punts i les seves icones al marge. La consigna s'imprimeix
-un sol cop. La clau i la graella de correcció les numeren 6a, 6b, 6c, i al
+un sol cop. Si la pregunta surt sola, la consigna va en singular («Fes aquesta
+resta.»); amb apartats, en plural («Fes aquestes restes.»). La clau i la graella de correcció les numeren 6a, 6b, 6c, i al
 panell de la dreta cada pregunta porta l'etiqueta que té al full quan no
 coincideix amb la posició. Passa amb els apartats del banc de repàs (f5-75a,
 f5-75b…) i amb les variants d'un mateix generador; dos problemes de

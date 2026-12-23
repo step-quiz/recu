@@ -192,9 +192,16 @@
 
   var lletra = function (k) { return glob.Composa.lletra(k); };
 
+  /** La consigna quan la pregunta surt sola: en singular, si `consignes.js`
+      en té la versió («Fes aquestes restes.» → «Fes aquesta resta.»). */
+  function consignaSola(it) {
+    var t = glob.CONSIGNES || {};
+    return Object.prototype.hasOwnProperty.call(t, it.cap) ? t[it.cap] : it.cap;
+  }
+
   function cosItem(it, cfg) {
     return (it.cap && (cfg.encapcalaments || it.capCal)
-              ? '<span class="encap">' + textMates(it.cap) + '</span>' : '') +
+              ? '<span class="encap">' + textMates(consignaSola(it)) + '</span>' : '') +
            textMates(it.enunciat) + figuraDe(it, cfg);
   }
 
@@ -321,17 +328,28 @@
 
     if (!p.length) return h;
 
-    /* Cada pregunta, una taula de quatre files, i un espai entre taules:
+    /* Cada pregunta, una taula de cinc files, i un espai entre taules:
          1. «Enunciat»
          2. l'enunciat, copiat i numerat igual que a la prova (1., 2. a)…)
          3. «Solució» | «Passos»
          4. la solució (30 %) | els passos, a), b), c)… (70 %)
+         5. «Per repassar»: les activitats del llibre d'aquell contingut, amb
+            l'enllaç al web. En un grup d'apartats, només a l'últim.
        Els punts ja són a la graella. En imprimir, una taula no es parteix
        entre dues pàgines (imprimir.css). */
     var numero = function (n, cos) {
       return '<div class="clau-num"><b>' + n + '</b><div>' + cos + '</div></div>';
     };
-    var taula = function (i, enunciat) {
+    var repassar = function (i) {
+      var saber = sabersPerId[p[i].saberId];
+      var r = (saber && saber.repassa) || [];
+      if (!r.length) return '';
+      return '<tr><td colspan="2" class="clau-repassar"><b>Per repassar:</b> ' +
+        r.map(function (x) {
+          return '<a href="' + esc(x.h) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>';
+        }).join('; ') + '</td></tr>';
+    };
+    var taula = function (i, enunciat, ultima) {
       var s = solucio(banc[p[i].itemId]);
       return '<table class="clau-taula"><colgroup><col class="sol"><col></colgroup><tbody>' +
                '<tr><th colspan="2">Enunciat</th></tr>' +
@@ -346,6 +364,7 @@
                      : '') +
                  '</td>' +
                '</tr>' +
+               (ultima ? repassar(i) : '') +
              '</tbody></table>';
     };
 
@@ -353,7 +372,7 @@
       g = g.filter(function (i) { return banc[p[i].itemId]; });
       if (!g.length) return;
       if (g.length === 1) {
-        h += taula(g[0], numero((n + 1) + '.', cosItem(banc[p[g[0]].itemId], cfg)));
+        h += taula(g[0], numero((n + 1) + '.', cosItem(banc[p[g[0]].itemId], cfg)), true);
         return;
       }
       /* Un grup d'apartats: una taula per apartat. La consigna va a
@@ -368,7 +387,9 @@
         h += taula(i, k
           ? apartat
           : numero((n + 1) + '.', (ambCap ? '<div class="clau-consigna">' +
-              textMates(primer.cap) + '</div>' : '') + apartat));
+              textMates(primer.cap) + '</div>' : '') + apartat),
+          // Un apartat pot ser d'un altre contingut: llavors porta la seva línia.
+          k === g.length - 1 || p[g[k + 1]].saberId !== p[i].saberId);
       });
     });
 
@@ -396,7 +417,7 @@
     return h;
   }
 
-  glob.Full = { prova: prova, clau: clau, solucio: solucio,
+  glob.Full = { prova: prova, clau: clau, solucio: solucio, consignaSola: consignaSola,
                 aBase64: aBase64, deBase64: deBase64,
-                esc: esc, num: num, textMates: textMates, ICONA: ICONA };
+                esc: esc, num: num, dataLlarga: dataLlarga, textMates: textMates, ICONA: ICONA };
 })(window);

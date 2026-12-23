@@ -1,0 +1,258 @@
+{
+ "label": "2n ESO",
+ "prefix": "2eso",
+ "units": [
+  {
+   "num": 1,
+   "title": "Sentit numèric: la caixa d'eines dels nombres",
+   "activities": [
+    {
+     "num": 1,
+     "title": "On som amb els nombres?"
+    },
+    {
+     "num": 2,
+     "title": "La recta de terra"
+    },
+    {
+     "num": 3,
+     "title": "Divisibilitat i factorització"
+    },
+    {
+     "num": 4,
+     "title": "MCD i mcm"
+    },
+    {
+     "num": 5,
+     "title": "Enters: oposat, valor absolut i ordre"
+    },
+    {
+     "num": 6,
+     "title": "Suma i resta d'enters"
+    },
+    {
+     "num": 7,
+     "title": "Multiplicar, dividir i operacions combinades"
+    },
+    {
+     "num": 8,
+     "title": "Fraccions: les quatre operacions"
+    },
+    {
+     "num": 9,
+     "title": "Operacions combinades i pont fracció–decimal"
+    },
+    {
+     "num": 10,
+     "title": "Potències"
+    },
+    {
+     "num": 11,
+     "title": "El mapa de les quatre famílies de nombres"
+    },
+    {
+     "num": 12,
+     "title": "Repte d'aplicació: el viatge de fi de curs"
+    },
+    {
+     "num": 13,
+     "title": "Repàs de l'examen de la unitat 1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Proporcionalitat i percentatges: el sentit de la comparació justa",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Quan dues coses varien juntes"
+    },
+    {
+     "num": 2,
+     "title": "Proporcional o no?"
+    },
+    {
+     "num": 3,
+     "title": "Percentatges en context"
+    },
+    {
+     "num": 4,
+     "title": "Escales i síntesi"
+    },
+    {
+     "num": 5,
+     "title": "El Full de compra intel·ligent"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "El pla cartesià: dibuixar la proporcionalitat",
+   "activities": [
+    {
+     "num": 1,
+     "title": "On apareixen gràfiques al dia a dia?"
+    },
+    {
+     "num": 2,
+     "title": "El pla cartesià"
+    },
+    {
+     "num": 3,
+     "title": "De la taula a la recta"
+    },
+    {
+     "num": 4,
+     "title": "Síntesi i lectura crítica de gràfics"
+    },
+    {
+     "num": 5,
+     "title": "El Retrat gràfic d'una relació"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Equacions de 1r grau",
+   "activities": [
+    {
+     "num": 1,
+     "title": "La balança que no menteix"
+    },
+    {
+     "num": 2,
+     "title": "De la paraula al símbol"
+    },
+    {
+     "num": 3,
+     "title": "Solució i comprovació"
+    },
+    {
+     "num": 4,
+     "title": "Aïllar la incògnita"
+    },
+    {
+     "num": 5,
+     "title": "Equacions amb parèntesis"
+    },
+    {
+     "num": 6,
+     "title": "Equacions amb denominadors"
+    },
+    {
+     "num": 7,
+     "title": "Del problema a l'equació"
+    },
+    {
+     "num": 8,
+     "title": "El mapa de la resolució"
+    },
+    {
+     "num": 9,
+     "title": "Reptes en equilibri"
+    },
+    {
+     "num": 10,
+     "title": "Repàs de l'examen de la unitat 4"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Del pla a l'espai",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Les Fotomàtiques prenen volum"
+    },
+    {
+     "num": 2,
+     "title": "Àrea i perímetre"
+    },
+    {
+     "num": 3,
+     "title": "Semblança i escales"
+    },
+    {
+     "num": 4,
+     "title": "El teorema de Pitàgores"
+    },
+    {
+     "num": 5,
+     "title": "Tales i la mesura indirecta"
+    },
+    {
+     "num": 6,
+     "title": "Altures i circumferència"
+    },
+    {
+     "num": 7,
+     "title": "Els poliedres"
+    },
+    {
+     "num": 8,
+     "title": "La fórmula d'Euler i els desenvolupaments"
+    },
+    {
+     "num": 9,
+     "title": "Els cossos de revolució"
+    },
+    {
+     "num": 10,
+     "title": "Àrees i volums a l'espai"
+    },
+    {
+     "num": 11,
+     "title": "El mapa de la geometria"
+    },
+    {
+     "num": 12,
+     "title": "Fotomàtiques 3D"
+    },
+    {
+     "num": 13,
+     "title": "Projecte de maqueta a escala"
+    },
+    {
+     "num": 14,
+     "title": "Repàs de l'examen de la unitat 5"
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Dades que parlen",
+   "activities": [
+    {
+     "num": 1,
+     "title": "Qüestió d'estadística"
+    },
+    {
+     "num": 2,
+     "title": "Organitzem les dades"
+    },
+    {
+     "num": 3,
+     "title": "Resumim la informació"
+    },
+    {
+     "num": 4,
+     "title": "Llegir dades amb esperit crític"
+    },
+    {
+     "num": 5,
+     "title": "El cicle estadístic"
+    },
+    {
+     "num": 6,
+     "title": "L'estudi estadístic propi"
+    },
+    {
+     "num": 7,
+     "title": "Repàs de l'examen de la unitat 6"
+    }
+   ]
+  }
+ ]
+}
